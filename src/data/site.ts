@@ -46,8 +46,8 @@ export const work = {
       where: 'Geotab, Senior Platform Engineer, 2019 - present',
       title: 'Leaving the data center for GKE',
       facts: [
-        { value: '6', label: 'GKE clusters, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 2 } },
-        { value: '44', label: 'services on the platform', viz: { kind: 'cells' } },
+        { value: '3', label: 'regions, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 1 } },
+        { value: '2', label: 'stages to GKE', viz: { kind: 'span', from: 'Lift-and-shift', to: 'Re-platform on GKE' } },
       ],
       problem:
         'A routing and optimization domain ran on legacy hosting split between on-premises data centers and AWS, as larger applications that were hard to scale and release independently.',
@@ -121,7 +121,7 @@ export const earlier = {
     {
       kicker: 'DevOps Engineer, later Senior DevOps Engineer, Mobi / BSM Technologies, 2017 - 2019',
       title: 'From plain Node.js to one-click deploys',
-      text: 'Right after joining, I containerized 44 microservices that were deployed as plain Node.js processes and moved them to Docker Swarm, then to more than 16 multi-AZ clusters. I rebuilt the delivery pipeline in under 8 months around Octopus Deploy, giving one-click deployments to any environment and a business that decides when and what to release. Release lead time dropped from weeks to hours.',
+      text: 'Right after joining, I containerized about 30 microservices that were deployed as plain Node.js processes and moved them to Docker Swarm. I rebuilt the delivery pipeline in under 8 months around Octopus Deploy, giving one-click deployments to any environment and a business that decides when and what to release. Releases went from every few weeks to daily.',
     },
     {
       kicker: 'Automation Engineering Manager, earlier Release Manager and QA Team Leader, Autobytel / Autoweb, 2015 - 2017',
