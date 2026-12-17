@@ -17,9 +17,12 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <div class="bar">
         <a class="brand" href="#top">{profile.name}</a>
         <nav aria-label="Sections">
+          <a href="#about" data-sections="about">About</a>
           <a href="#work" data-sections="work">Work</a>
-          <a href="#earlier" data-sections="earlier teaching">Background</a>
-          <a href="#stack" data-sections="stack certs">Stack</a>
+          <a href="#earlier" data-sections="earlier">Background</a>
+          <a href="#teaching" data-sections="teaching">Teaching</a>
+          <a href="#stack" data-sections="stack">Stack</a>
+          <a href="#certs" data-sections="certs">Certs</a>
           <a href="/cv">CV</a>
           <ThemeToggle />
           <a class="btn sm" href={`mailto:${profile.email}`}>Email me</a>
