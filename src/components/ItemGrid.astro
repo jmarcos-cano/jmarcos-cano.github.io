@@ -10,7 +10,7 @@ const { id, heading, label, items, variant } = Astro.props;
     <div class="tiles">
       {items.map((i) => (
         <article class="tile">
-          <p class="kicker">{i.kicker}</p>
+          <p class="kicker">{i.role && <span class="role">{i.role}</span>}<span>{i.kicker}</span></p>
           <div>
             <h3>{i.title}</h3>
             <p>{i.text}</p>

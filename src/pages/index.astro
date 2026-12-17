@@ -19,7 +19,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
         <nav aria-label="Sections">
           <a href="#work" data-sections="work">Work</a>
           <a href="#earlier" data-sections="earlier teaching">Background</a>
-          <a href="#stack" data-sections="stack">Stack</a>
+          <a href="#stack" data-sections="stack certs">Stack</a>
           <a href="/cv">CV</a>
           <ThemeToggle />
           <a class="btn sm" href={`mailto:${profile.email}`}>Email me</a>
@@ -78,7 +78,18 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <dl class="stack">
         {stack.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
-      <p class="meta">Certifications: {certifications.active.join('; ')}</p>
+    </section>
+
+    <section id="certs" class="sec wrap">
+      <h2>{certifications.heading}</h2>
+      <p class="meta">Active, {certifications.active[0].year}</p>
+      <ul class="certs">
+        {certifications.active.map((c) => (
+          <li class="cert"><p class="kicker">{c.issuer}</p><h3>{c.name}</h3><p class="cert-year">{c.year}</p></li>
+        ))}
+      </ul>
+      <p class="sub">Earlier, now expired: {certifications.expired}.</p>
+      <p class="actions"><a class="btn ghost" href={certifications.credly} rel="noopener">Verify on Credly</a></p>
     </section>
   </main>
 
