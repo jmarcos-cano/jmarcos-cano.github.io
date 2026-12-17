@@ -121,24 +121,27 @@ export const flow = {
   ],
 };
 
-export type Item = { kicker: string; title: string; text: string };
+export type Item = { role?: string; kicker: string; title: string; text: string };
 
 export const earlier = {
   heading: 'Earlier work',
   label: '2015 - 2023',
   items: [
     {
-      kicker: 'Head of DevOps and Cloud Engineering (contract), DXC Technology, later Dedalus, Dec 2021 - Jan 2023',
+      role: 'Head of DevOps and Cloud Engineering (contract)',
+      kicker: 'DXC Technology, later Dedalus, Dec 2021 - Jan 2023',
       title: 'One delivery standard for healthcare teams',
       text: 'Hired to standardize how several healthcare product teams build, test, release and monitor software as the business moved to SaaS. Introduced CI/CD, made GitLab the shared source control and brought Docker to OpenShift. After Dedalus took over the business, I assessed teams with very different setups and led a consolidation plan for shared CI/CD, containers and infrastructure as code.',
     },
     {
-      kicker: 'DevOps Engineer, later Senior DevOps Engineer, Mobi / BSM Technologies, 2017 - 2019',
+      role: 'DevOps Engineer, later Senior DevOps Engineer',
+      kicker: 'Mobi / BSM Technologies, 2017 - 2019',
       title: 'From plain Node.js to one-click deploys',
       text: 'Right after joining, I containerized about 30 microservices that were deployed as plain Node.js processes and moved them to Docker Swarm. I rebuilt the delivery pipeline in under 8 months around Octopus Deploy, giving one-click deployments to any environment and a business that decides when and what to release. Releases went from every few weeks to daily.',
     },
     {
-      kicker: 'Automation Engineering Manager, earlier Release Manager and QA Team Leader, Autobytel / Autoweb, 2015 - 2017',
+      role: 'Automation Engineering Manager, earlier Release Manager and QA Team Leader',
+      kicker: 'Autobytel / Autoweb, 2015 - 2017',
       title: 'Led a 12-person release team',
       text: "Managed developers and system administrators who automated releases to every environment with Jenkins, Ansible, Chef, Docker and Terraform on AWS, and owned the branching model and delivery standards. Before that I started the company's DevOps transformation with a team of about 10, introducing CI/CD, infrastructure as code and its first automated test suites.",
     },
