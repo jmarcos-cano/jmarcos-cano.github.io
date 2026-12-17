@@ -225,3 +225,30 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .flow.traced li span { color: var(--ink-2); transition: color .3s var(--ease); }
 .flow.traced li.on b { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .flow.traced li.on span { color: var(--ink); }
+
+/* CV page: one readable column; prints black on white without nav or buttons */
+.cv { max-width: 80ch; padding-block: clamp(32px, 6vw, 72px); }
+.cv-head { display: grid; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.cv-head h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
+.cv section { padding-block: 24px; border-bottom: 1px solid var(--line); }
+.cv h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.cv .role { break-inside: avoid; margin-top: 18px; }
+.cv .role:first-of-type { margin-top: 0; }
+.cv .role h3 { font-size: 1rem; line-height: 1.3; }
+.cv .role > p { margin-top: 2px; font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
+.cv ul { margin: 8px 0 0; padding-left: 1.1em; }
+.cv li + li { margin-top: 4px; }
+.cv .comp { margin: 0; display: grid; gap: 10px; }
+.cv .comp dt { font: 400 .8125rem var(--font-mono); color: var(--accent); }
+.cv .comp dd { margin: 2px 0 0; }
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .top, .cv-actions { display: none; }
+  .cv { max-width: none; padding: 0; }
+  .cv a { color: #000; text-decoration: none; }
+  .cv-contact, .cv .role > p, .cv .comp dt { color: #000; }
+  .cv section { padding-block: 12px; }
+}

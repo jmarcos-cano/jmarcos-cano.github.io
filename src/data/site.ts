@@ -6,16 +6,16 @@ export const profile = {
   thesis: 'Platform engineer with more than twelve years in infrastructure, DevOps and cloud.',
   thesisHighlight: 'infrastructure, DevOps and cloud', // wrapped in a highlight in the hero headline
   short:
-    'Senior Platform Engineer at Geotab, running infrastructure for the Routing and Optimization domain.',
+    'Senior Cloud Platform Engineer at Geotab, running infrastructure for the Routing and Optimization domain.',
   intro:
-    'Senior Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
+    'Senior Cloud Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
-  tagline: 'Open to platform engineering and DevOps roles.',
-  title: 'Jairo Marcos Cano, Platform Engineer',
+  tagline: 'Open to platform engineering, AI platform and DevOps roles. Remote from Guatemala, open to worldwide teams.',
+  title: 'Jairo Marcos Cano, Senior Cloud Platform Engineer',
   description:
-    'Portfolio of Jairo Marcos Cano, Senior Platform Engineer: GKE, Terraform, GitOps and cloud cost work.',
+    'Portfolio of Jairo Marcos Cano, Senior Cloud Platform Engineer: GKE, Terraform, GitOps, AI platform and cloud cost work.',
 };
 
 // A fact can carry a small drawing that explains the number. It animates in on scroll and is static with reduced motion.
@@ -43,11 +43,11 @@ export const work = {
     'The code and internal systems stay at the company. These write-ups cover the problem, the decisions and the outcome, with system names generalized.',
   cases: [
     {
-      where: 'Geotab, Senior Platform Engineer, 2019 - present',
+      where: 'Geotab, Senior Cloud Platform Engineer, 2019 - present',
       title: 'Leaving the data center for GKE',
       facts: [
-        { value: '6', label: 'GKE clusters, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 2 } },
-        { value: '44', label: 'services on the platform', viz: { kind: 'cells' } },
+        { value: '3', label: 'regions, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 1 } },
+        { value: '2', label: 'stages to GKE', viz: { kind: 'span', from: 'Lift-and-shift', to: 'Re-platform on GKE' } },
       ],
       problem:
         'A routing and optimization domain ran on legacy hosting split between on-premises data centers and AWS, as larger applications that were hard to scale and release independently.',
@@ -56,6 +56,20 @@ export const work = {
       outcome:
         'The domain runs fully cloud native across three regions, with each service scaling from dozens to hundreds of nodes as load requires.',
       chips: ['GKE', 'Terraform', 'Helm', 'Microservices'],
+    },
+    {
+      title: 'Platform for a production AI voice agent',
+      facts: [
+        { value: 'Beta', label: 'in production with customers' },
+        { value: '0', label: 'API keys: keyless Vertex AI via Workload Identity' },
+      ],
+      problem:
+        'An AI voice agent that calls fleet drivers after a service needed real-time WebSocket traffic, secure access to models and managed secrets, ready for production.',
+      approach:
+        'I built its platform: a Terraform module with a WebSocket-capable load balancer, Workload Identity for keyless Vertex AI access, secrets from Vault, Cloud SQL, Cloud Storage, and Istio for ingress and service mesh; a Helm chart repository; Argo CD; and HPA autoscaling. In the Python service I moved model access from Gemini API keys to Vertex AI, made the model a configuration choice, added Unleash feature flags and switched to the Hypercorn ASGI server.',
+      outcome:
+        'The agent serves beta customers in production, and each conversation is written into CRM and database records.',
+      chips: ['Vertex AI', 'GKE', 'Terraform', 'Istio', 'Argo CD', 'Python'],
     },
     {
       title: 'The whole domain as code',
@@ -114,14 +128,14 @@ export const earlier = {
   label: '2015 - 2023',
   items: [
     {
-      kicker: 'Cloud Engineering and DevOps Lead (contract), DXC healthcare software business, later Dedalus, 2021 - 2023',
+      kicker: 'Head of DevOps and Cloud Engineering (contract), DXC Technology, later Dedalus, Dec 2021 - Jan 2023',
       title: 'One delivery standard for healthcare teams',
       text: 'Hired to standardize how several healthcare product teams build, test, release and monitor software as the business moved to SaaS. Introduced CI/CD, made GitLab the shared source control and brought Docker to OpenShift. After Dedalus took over the business, I assessed teams with very different setups and led a consolidation plan for shared CI/CD, containers and infrastructure as code.',
     },
     {
       kicker: 'DevOps Engineer, later Senior DevOps Engineer, Mobi / BSM Technologies, 2017 - 2019',
       title: 'From plain Node.js to one-click deploys',
-      text: 'Right after joining, I containerized 44 microservices that were deployed as plain Node.js processes and moved them to Docker Swarm, then to more than 16 multi-AZ clusters. I rebuilt the delivery pipeline in under 8 months around Octopus Deploy, giving one-click deployments to any environment and a business that decides when and what to release. Release lead time dropped from weeks to hours.',
+      text: 'Right after joining, I containerized about 30 microservices that were deployed as plain Node.js processes and moved them to Docker Swarm. I rebuilt the delivery pipeline in under 8 months around Octopus Deploy, giving one-click deployments to any environment and a business that decides when and what to release. Releases went from every few weeks to daily.',
     },
     {
       kicker: 'Automation Engineering Manager, earlier Release Manager and QA Team Leader, Autobytel / Autoweb, 2015 - 2017',
@@ -161,19 +175,102 @@ export const stack = {
     ['Kubernetes and GitOps', 'Kubernetes, GKE, OpenShift, Helm, Argo CD, Docker'],
     ['Service mesh', 'Istio: traffic management, mesh configuration, ingress gateways, Envoy configuration'],
     ['CI/CD', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef'],
-    ['AI-assisted engineering', 'Orchestrating local and cloud AI agents for infrastructure and platform work'],
+    ['AI platform', 'Vertex AI (Gemini), Workload Identity, Unleash feature flags, Hypercorn'],
+    ['AI-assisted engineering', 'Orchestrating local and cloud AI agents, including Claude Code, for infrastructure and platform work'],
     ['Programming', 'Go, Python, Node.js, Bash, Java, C'],
   ] as [string, string][],
 };
 
-// Set to `null` to hide the block once the repo exists (then add the link here).
-export const wip: { title: string; text: string; bullets: string[] } | null = {
-  title: 'Reference platform on GitHub',
-  text: 'A small public repo that rebuilds the patterns above from scratch, with no company code:',
-  bullets: [
-    'A Terraform module for a GKE cluster',
-    'Argo CD managing a sample service through Helm',
-    'A policy-as-code guardrail that blocks an unsafe change before it merges',
-    'Cost labels on every resource',
+export const certifications = {
+  active: [
+    'AWS Certified Solutions Architect - Associate (SAA-C03), 2026',
+    'HashiCorp Certified: Terraform Associate (004), 2026',
+    'CNCF Kubernetes and Cloud Native Associate (KCNA), 2026',
   ],
+  expired: 'CKA and CKAD (2021); Docker Certified Associate and Certified ScrumMaster (2017); Certified Jenkins Engineer (2016)',
+};
+
+// Set back to an object with title, text and bullets once the public reference repo exists.
+export const wip: { title: string; text: string; bullets: string[] } | null = null;
+
+// The /cv page. Wording mirrors ai-job-search/cv/main_example.tex; keep titles and dates in sync with it.
+export const cv = {
+  pdf: '/cv/Jairo-Marcos-Cano-CV.pdf',
+  github: 'https://github.com/jmarcos-cano',
+  summary:
+    "Senior cloud platform engineer with more than 12 years in infrastructure, DevOps and cloud. Own the Terraform-defined infrastructure for a domain on Geotab's company-wide Google Cloud platform: multi-region GKE, GitOps with Argo CD and Helm, and a 34% cloud cost reduction. Led the migration off on-premises data centers and AWS, and designed an Azure Landing Zones foundation for a healthcare company. Use AI agents, including Claude Code, daily to write, review and maintain infrastructure code.",
+  competencies: [
+    ['Cloud and platform engineering', 'Google Cloud (GKE), Microsoft Azure (Landing Zones), AWS; cloud migration, cost optimization and governance.'],
+    ['Infrastructure as code and GitOps', 'Terraform, Terragrunt, reusable module design, Helm, Argo CD.'],
+    ['Kubernetes and containers', 'Kubernetes, GKE, OpenShift, Docker, Istio service mesh.'],
+    ['CI/CD and automation', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef; Go, Python, Node.js, Bash.'],
+    ['AI platform and AI-assisted engineering', 'Production LLM voice agent on GKE with Vertex AI (Gemini); local and cloud AI agents, including Claude Code, for infrastructure work.'],
+    ['Leadership and training', 'Leading DevOps and cloud teams; training and bootcamp delivery.'],
+  ] as [string, string][],
+  experience: [
+    {
+      role: 'Senior Cloud Platform Engineer',
+      employer: 'Geotab, ROP Team',
+      place: 'Remote, Guatemala',
+      dates: '2019 - Present',
+      bullets: [
+        "Own the Routing and Optimization domain's infrastructure on Geotab's Google Cloud platform: Terraform modules, infrastructure as code and lifecycle across multi-region GKE clusters in the US, Europe and Asia",
+        'Led the migration from on-premises data centers and AWS to microservices on GKE, provisioned with Terraform',
+        'Built reusable Terraform modules, Terragrunt-managed environments and Helm charts for every service; rolled out GitOps with Argo CD so every change is reviewed in Git',
+        "Configure and operate Istio across the domain's GKE clusters: traffic management, mesh configuration, ingress gateways and Envoy configuration",
+        'Built the platform for a production AI voice agent that calls fleet drivers after a service and turns each conversation into CRM records: Terraform module with a WebSocket-capable load balancer, keyless Vertex AI access via Workload Identity, Vault secrets, Cloud SQL and Istio; Helm charts and Argo CD; HPA autoscaling',
+        "Moved the agent's Python service from Gemini API keys to Vertex AI, with model selection through configuration, Unleash feature flags and a Hypercorn ASGI server",
+        "Cut Google Cloud costs by 34% in 2026 and handle governance for the domain's infrastructure",
+        'Use agentic engineering daily with local and cloud AI agents to write, review and maintain infrastructure code',
+      ],
+    },
+    {
+      role: 'Head of DevOps and Cloud Engineering (contract)',
+      employer: 'Olinqua',
+      place: 'Remote, Australia',
+      dates: '2023 - 2026',
+      bullets: [
+        'Built CI/CD pipelines for healthcare products that had no automated builds or deployments',
+        'Automated infrastructure provisioning for new partners and customers with infrastructure as code',
+        'Designed and implemented an Azure Landing Zones architecture for networking, identity, governance and security',
+        'Cut Azure costs by about 20% by optimizing the VM infrastructure',
+      ],
+    },
+    {
+      role: 'Founder and Principal Consultant',
+      employer: 'kontinu.io',
+      place: 'Guatemala and Latin America',
+      dates: '2020 - 2024',
+      bullets: [
+        'Consulting and training on DevOps, Kubernetes and cloud-native delivery for banks, a global customer-experience company and IT services companies',
+        'Ran free five-day Docker, containers and Kubernetes bootcamps for engineers across Latin America, close to 300 attendees',
+      ],
+    },
+    {
+      role: 'Head of DevOps and Cloud Engineering',
+      employer: 'Dedalus (began at DXC Technology)',
+      place: 'Remote, Guatemala',
+      dates: '2021 - 2023',
+      bullets: [
+        'Standardized how several healthcare product teams build, test, release and monitor software; introduced CI/CD and made GitLab the shared platform',
+        'Brought Docker into development and deployments on OpenShift and trained teams in cloud-native delivery',
+        'Led a consolidation plan for shared CI/CD, containers, Kubernetes, OpenShift and infrastructure as code after the acquisition',
+      ],
+    },
+    {
+      role: 'DevOps Engineer, then Senior DevOps Engineer',
+      employer: 'mobi / BSM Technologies',
+      place: 'Guatemala',
+      dates: '2017 - 2019',
+      bullets: [
+        'Rebuilt the delivery pipeline around one-click deployments, moving from a release every few weeks to daily releases',
+        'Migrated about 30 microservices to Docker orchestration and built a self-service DevOps platform for internal developers',
+      ],
+    },
+  ],
+  education: [
+    { degree: 'MSc in Computer Networks and Information Security', school: 'Universidad Galileo', dates: '2010 - 2012', note: 'Magna Cum Laude, GPA 92%. Network monitoring, intrusion detection, VoIP architecture, Linux routing and firewalls.' },
+    { degree: 'BSc in Computer Networks and Telecommunications Engineering', school: 'Universidad Galileo', dates: '2007 - 2010', note: 'CCNA and CCNP coursework, Linux administration, embedded systems, VoIP.' },
+  ],
+  languages: ['Spanish (native)', 'English (native-level reading and comprehension)'],
 };

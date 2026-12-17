@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import ItemGrid from '../components/ItemGrid.astro';
 import { existsSync } from 'node:fs';
-import { profile, work, earlier, teaching, stack, wip } from '../data/site';
+import { profile, work, earlier, teaching, stack, wip, certifications, cv } from '../data/site';
 
 // Drop a photo at public/portrait.jpg. Without one, the slot collapses.
 const hasPortrait = existsSync('public/portrait.jpg');
@@ -19,6 +19,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
           <a href="#work" data-sections="work">Work</a>
           <a href="#earlier" data-sections="earlier teaching">Background</a>
           <a href="#stack" data-sections="stack">Stack</a>
+          <a href="/cv">CV</a>
           <a class="btn sm" href={`mailto:${profile.email}`}>Email me</a>
         </nav>
         <span class="progress" aria-hidden="true"></span>
@@ -35,6 +36,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
           <div class="actions">
             <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
             <a class="btn ghost" href={profile.linkedin}>LinkedIn</a>
+            <a class="btn ghost" href={cv.pdf} download>Download CV</a>
           </div>
         </div>
         {hasPortrait && (
@@ -69,6 +71,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <dl class="stack">
         {stack.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
+      <p class="meta">Certifications: {certifications.active.join('; ')}</p>
     </section>
   </main>
 
@@ -79,6 +82,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
         <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
         <div class="mail"><span id="mail">{profile.email}</span><button class="btn ghost sm" id="copy" type="button">Copy</button></div>
         <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+        <a href="/cv">CV (web and PDF)</a>
         <p class="where">{profile.location}</p>
       </div>
     </div>
