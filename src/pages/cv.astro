@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, cv, certifications } from '../data/site';
+---
+<Base title={`${profile.name}, CV`} description={`CV of ${profile.name}, Senior Cloud Platform Engineer.`}>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav aria-label="CV">
+          <a href="/">Back to portfolio</a>
+          <a class="btn sm" href={cv.pdf} download>Download PDF</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv wrap">
+    <div class="cv-head">
+      <h1>{profile.name}</h1>
+      <p class="cv-contact">
+        <span>{profile.location}, Guatemala</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+        <a href={cv.github}>{cv.github.replace('https://', '')}</a>
+      </p>
+      <p class="cv-actions"><a class="btn" href={cv.pdf} download>Download PDF</a></p>
+    </div>
+
+    <section>
+      <h2>Summary</h2>
+      <p>{cv.summary}</p>
+    </section>
+
+    <section>
+      <h2>Core competencies</h2>
+      <dl class="comp">
+        {cv.competencies.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      {cv.experience.map((e) => (
+        <article class="role">
+          <h3>{e.role}, {e.employer}</h3>
+          <p>{e.place} | {e.dates}</p>
+          <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {cv.education.map((d) => (
+        <article class="role">
+          <h3>{d.degree}, {d.school}</h3>
+          <p>{d.dates}</p>
+          {d.note && <ul><li>{d.note}</li></ul>}
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        {certifications.active.map((c) => <li>{c}</li>)}
+        <li>Earlier (expired): {certifications.expired}</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>{cv.languages.join(', ')}</p>
+    </section>
+  </main>
+</Base>

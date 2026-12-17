@@ -192,3 +192,85 @@ export const certifications = {
 
 // Set to `null` to hide the block once the repo exists (then add the link here).
 export const wip: { title: string; text: string; bullets: string[] } | null = null;
+
+// The /cv page. Wording mirrors ai-job-search/cv/main_example.tex; keep titles and dates in sync with it.
+export const cv = {
+  pdf: '/cv/Jairo-Marcos-Cano-CV.pdf',
+  github: 'https://github.com/jmarcos-cano',
+  summary:
+    "Senior cloud platform engineer with more than 12 years in infrastructure, DevOps and cloud. Own the Terraform-defined infrastructure for a domain on Geotab's company-wide Google Cloud platform: multi-region GKE, GitOps with Argo CD and Helm, and a 34% cloud cost reduction. Led the migration off on-premises data centers and AWS, and designed an Azure Landing Zones foundation for a healthcare company. Use AI agents, including Claude Code, daily to write, review and maintain infrastructure code.",
+  competencies: [
+    ['Cloud and platform engineering', 'Google Cloud (GKE), Microsoft Azure (Landing Zones), AWS; cloud migration, cost optimization and governance.'],
+    ['Infrastructure as code and GitOps', 'Terraform, Terragrunt, reusable module design, Helm, Argo CD.'],
+    ['Kubernetes and containers', 'Kubernetes, GKE, OpenShift, Docker, Istio service mesh.'],
+    ['CI/CD and automation', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef; Go, Python, Node.js, Bash.'],
+    ['AI platform and AI-assisted engineering', 'Production LLM voice agent on GKE with Vertex AI (Gemini); local and cloud AI agents, including Claude Code, for infrastructure work.'],
+    ['Leadership and training', 'Leading DevOps and cloud teams; training and bootcamp delivery.'],
+  ] as [string, string][],
+  experience: [
+    {
+      role: 'Senior Cloud Platform Engineer',
+      employer: 'Geotab, ROP Team',
+      place: 'Remote, Guatemala',
+      dates: '2019 - Present',
+      bullets: [
+        "Own the Routing and Optimization domain's infrastructure on Geotab's Google Cloud platform: Terraform modules, infrastructure as code and lifecycle across multi-region GKE clusters in the US, Europe and Asia",
+        'Led the migration from on-premises data centers and AWS to microservices on GKE, provisioned with Terraform',
+        'Built reusable Terraform modules, Terragrunt-managed environments and Helm charts for every service; rolled out GitOps with Argo CD so every change is reviewed in Git',
+        "Configure and operate Istio across the domain's GKE clusters: traffic management, mesh configuration, ingress gateways and Envoy configuration",
+        'Built the platform for a production AI voice agent that calls fleet drivers after a service and turns each conversation into CRM records: Terraform module with a WebSocket-capable load balancer, keyless Vertex AI access via Workload Identity, Vault secrets, Cloud SQL and Istio; Helm charts and Argo CD; HPA autoscaling',
+        "Moved the agent's Python service from Gemini API keys to Vertex AI, with model selection through configuration, Unleash feature flags and a Hypercorn ASGI server",
+        "Cut Google Cloud costs by 34% in 2026 and handle governance for the domain's infrastructure",
+        'Use agentic engineering daily with local and cloud AI agents to write, review and maintain infrastructure code',
+      ],
+    },
+    {
+      role: 'Head of DevOps and Cloud Engineering (contract)',
+      employer: 'Olinqua',
+      place: 'Remote, Australia',
+      dates: '2023 - 2026',
+      bullets: [
+        'Built CI/CD pipelines for healthcare products that had no automated builds or deployments',
+        'Automated infrastructure provisioning for new partners and customers with infrastructure as code',
+        'Designed and implemented an Azure Landing Zones architecture for networking, identity, governance and security',
+        'Cut Azure costs by about 20% by optimizing the VM infrastructure',
+      ],
+    },
+    {
+      role: 'Founder and Principal Consultant',
+      employer: 'kontinu.io',
+      place: 'Guatemala and Latin America',
+      dates: '2020 - 2024',
+      bullets: [
+        'Consulting and training on DevOps, Kubernetes and cloud-native delivery for banks, a global customer-experience company and IT services companies',
+        'Ran free five-day Docker, containers and Kubernetes bootcamps for engineers across Latin America, close to 300 attendees',
+      ],
+    },
+    {
+      role: 'Head of DevOps and Cloud Engineering',
+      employer: 'Dedalus (began at DXC Technology)',
+      place: 'Remote, Guatemala',
+      dates: '2021 - 2023',
+      bullets: [
+        'Standardized how several healthcare product teams build, test, release and monitor software; introduced CI/CD and made GitLab the shared platform',
+        'Brought Docker into development and deployments on OpenShift and trained teams in cloud-native delivery',
+        'Led a consolidation plan for shared CI/CD, containers, Kubernetes, OpenShift and infrastructure as code after the acquisition',
+      ],
+    },
+    {
+      role: 'DevOps Engineer, then Senior DevOps Engineer',
+      employer: 'mobi / BSM Technologies',
+      place: 'Guatemala',
+      dates: '2017 - 2019',
+      bullets: [
+        'Rebuilt the delivery pipeline around one-click deployments, moving from a release every few weeks to daily releases',
+        'Migrated about 30 microservices to Docker orchestration and built a self-service DevOps platform for internal developers',
+      ],
+    },
+  ],
+  education: [
+    { degree: 'MSc in Computer Networks and Information Security', school: 'Universidad Galileo', dates: '2010 - 2012', note: 'Magna Cum Laude, GPA 92%. Network monitoring, intrusion detection, VoIP architecture, Linux routing and firewalls.' },
+    { degree: 'BSc in Computer Networks and Telecommunications Engineering', school: 'Universidad Galileo', dates: '2007 - 2010', note: 'CCNA and CCNP coursework, Linux administration, embedded systems, VoIP.' },
+  ],
+  languages: ['Spanish (native)', 'English (native-level reading and comprehension)'],
+};
