@@ -11,7 +11,7 @@ import { profile, cv, certifications } from '../data/site';
         <nav aria-label="CV">
           <a href="/">Back to portfolio</a>
           <ThemeToggle />
-          <a class="btn sm" href={cv.pdf} download>Download PDF</a>
+          <a class="btn sm" href={cv.pdf} data-goatcounter-click="download-cv" download>Download PDF</a>
         </nav>
       </div>
     </div>
@@ -22,11 +22,11 @@ import { profile, cv, certifications } from '../data/site';
       <h1>{profile.name}</h1>
       <p class="cv-contact">
         <span>{profile.location}, Guatemala</span>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+        <a href={`mailto:${profile.email}`} data-goatcounter-click="click-email">{profile.email}</a>
+        <a href={profile.linkedin} data-goatcounter-click="click-linkedin">{profile.linkedinLabel}</a>
         <a href={cv.github}>{cv.github.replace('https://', '')}</a>
       </p>
-      <p class="cv-actions"><a class="btn" href={cv.pdf} download>Download PDF</a></p>
+      <p class="cv-actions"><a class="btn" href={cv.pdf} data-goatcounter-click="download-cv" download>Download PDF</a></p>
     </div>
 
     <section>
