@@ -138,6 +138,13 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .stack dt { font: 400 .8125rem var(--font-mono); color: var(--accent); }
 .stack dd { margin: 6px 0 0; color: var(--ink); }
 
+/* Certifications: square cards, issuer label, year in accent */
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 20px; margin: clamp(24px, 3.5vw, 40px) 0 0; padding: 0; list-style: none; }
+.cert { display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 3vw, 28px); background: var(--panel); border: 1px solid var(--line); }
+.cert h3 { flex: 1; font-size: 1.125rem; line-height: 1.3; font-weight: 500; }
+.cert-year { font: 400 .8125rem var(--font-mono); color: var(--accent); }
+.certs + .sub { margin-top: 20px; font-size: .9375rem; }
+
 /* Contact panel */
 .close { padding-bottom: clamp(48px, 6vw, 80px); }
 .cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); align-items: end; padding: clamp(28px, 5vw, 64px); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--r); }
@@ -255,7 +262,6 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 
 /* Labels: mono, uppercase, tracked (Baseten-style) */
 .tag, .meta, .kicker, .where, .spec dt, .stack dt, .flow-title, .cv .comp dt { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
-.stack + .meta { text-transform: none; letter-spacing: normal; font-size: .8125rem; }
 
 /* Earlier work: grey header strip over a pastel body; pastels are used nowhere else */
 .tile .kicker { padding: 16px clamp(22px, 3.4vw, 36px); background: var(--card-head); color: var(--ink-2); text-transform: none; letter-spacing: normal; font-size: .8125rem; }

@@ -185,10 +185,11 @@ export const stack = {
 };
 
 export const certifications = {
+  heading: 'Certifications',
   active: [
-    'AWS Certified Solutions Architect - Associate (SAA-C03), 2026',
-    'HashiCorp Certified: Terraform Associate (004), 2026',
-    'CNCF Kubernetes and Cloud Native Associate (KCNA), 2026',
+    { name: 'AWS Certified Solutions Architect - Associate (SAA-C03)', issuer: 'Amazon Web Services', year: 2026 },
+    { name: 'HashiCorp Certified: Terraform Associate (004)', issuer: 'HashiCorp', year: 2026 },
+    { name: 'CNCF Kubernetes and Cloud Native Associate (KCNA)', issuer: 'CNCF', year: 2026 },
   ],
   expired: 'CKA and CKAD (2021); Docker Certified Associate and Certified ScrumMaster (2017); Certified Jenkins Engineer (2016)',
 };
