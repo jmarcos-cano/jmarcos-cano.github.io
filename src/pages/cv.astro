@@ -66,7 +66,7 @@ import { profile, cv, certifications } from '../data/site';
     <section>
       <h2>Certifications</h2>
       <ul>
-        {certifications.active.map((c) => <li>{c}</li>)}
+        {certifications.active.map((c) => <li>{c.name}, {c.year}</li>)}
         <li>Earlier (expired): {certifications.expired}</li>
       </ul>
     </section>
