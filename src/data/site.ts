@@ -186,6 +186,7 @@ export const stack = {
 
 export const certifications = {
   heading: 'Certifications',
+  credly: 'https://www.credly.com/users/marcos-cano',
   active: [
     { name: 'AWS Certified Solutions Architect - Associate (SAA-C03)', issuer: 'Amazon Web Services', year: 2026 },
     { name: 'HashiCorp Certified: Terraform Associate (004)', issuer: 'HashiCorp', year: 2026 },
