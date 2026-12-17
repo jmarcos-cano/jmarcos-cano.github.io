@@ -121,7 +121,7 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .tile .kicker { min-height: calc(4rem + 36px); } /* two role lines + company line, so bodies align */
 .tile { display: flex; flex-direction: column; }
 .kicker { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
-.tile h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; font-weight: 400; color: var(--ink); }
+.tile h3 { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.2; font-weight: 400; color: var(--ink); }
 .tile p:last-child { margin-top: 14px; max-width: 46ch; color: var(--ink-2); }
 
 /* Teaching: sticky heading, ruled list */
