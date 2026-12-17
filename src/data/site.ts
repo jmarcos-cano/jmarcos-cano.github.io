@@ -8,7 +8,7 @@ export const profile = {
   short:
     'Senior cloud platform engineer and consultant. I help teams adopt cloud native technologies, move to Kubernetes, automate delivery and keep cloud costs under control.',
   intro:
-    'Senior Cloud Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
+    "I'm a senior cloud platform engineer and consultant with 12+ years across cloud providers, infrastructure, DevOps and Kubernetes. I design and run platforms on Kubernetes, Terraform and GitOps, and I help teams adopt cloud native technologies, automate delivery and keep cloud costs under control. I currently run production infrastructure on Google Cloud at <strong>Geotab</strong>. Before that I rebuilt delivery pipelines at several companies, taught computer science, and ran bootcamps for banks and global IT firms.",
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
