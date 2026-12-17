@@ -25,6 +25,9 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --z-nav: 30; /* z-index scale: only the sticky nav layers */
 }
+/* Theme toggle override (ThemeToggle.astro); without it the OS decides */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { background: var(--bg); scroll-padding-top: 88px; }
@@ -260,8 +263,15 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .tile:nth-child(3n+2) > div { background: var(--pastel-2); }
 .tile:nth-child(3n) > div { background: var(--pastel-3); }
 
+/* Theme toggle: square icon button in the nav; shows the mode it switches to */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; background: transparent; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-s); cursor: pointer; transition: border-color .2s var(--ease); }
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle .sun, .theme-toggle[data-mode="dark"] .moon { display: none; }
+.theme-toggle[data-mode="dark"] .sun { display: block; }
+
 @media print {
-  :root { color-scheme: light; }
+  :root, :root[data-theme] { color-scheme: light; }
   body { background: #fff; background-image: none; color: #000; }
   .top, .cv-actions { display: none; }
   .cv { max-width: none; padding: 0; }
