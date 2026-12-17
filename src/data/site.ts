@@ -58,6 +58,20 @@ export const work = {
       chips: ['GKE', 'Terraform', 'Helm', 'Microservices'],
     },
     {
+      title: 'Platform for a production AI voice agent',
+      facts: [
+        { value: 'Beta', label: 'in production with customers' },
+        { value: '0', label: 'API keys: keyless Vertex AI via Workload Identity' },
+      ],
+      problem:
+        'An AI voice agent that calls fleet drivers after a service needed real-time WebSocket traffic, secure access to models and managed secrets, ready for production.',
+      approach:
+        'I built its platform: a Terraform module with a WebSocket-capable load balancer, Workload Identity for keyless Vertex AI access, secrets from Vault, Cloud SQL, Cloud Storage, and Istio for ingress and service mesh; a Helm chart repository; Argo CD; and HPA autoscaling. In the Python service I moved model access from Gemini API keys to Vertex AI, made the model a configuration choice, added Unleash feature flags and switched to the Hypercorn ASGI server.',
+      outcome:
+        'The agent serves beta customers in production, and each conversation is written into CRM and database records.',
+      chips: ['Vertex AI', 'GKE', 'Terraform', 'Istio', 'Argo CD', 'Python'],
+    },
+    {
       title: 'The whole domain as code',
       facts: [{ value: '100%', label: 'of changes reviewed in Git', viz: { kind: 'span', from: 'Pull request', to: 'Environment' } }],
       problem:
