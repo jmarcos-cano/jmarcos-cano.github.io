@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import ItemGrid from '../components/ItemGrid.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { existsSync } from 'node:fs';
 import { profile, work, earlier, teaching, stack, wip, certifications, cv } from '../data/site';
 
@@ -20,6 +21,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
           <a href="#earlier" data-sections="earlier teaching">Background</a>
           <a href="#stack" data-sections="stack">Stack</a>
           <a href="/cv">CV</a>
+          <ThemeToggle />
           <a class="btn sm" href={`mailto:${profile.email}`}>Email me</a>
         </nav>
         <span class="progress" aria-hidden="true"></span>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { profile, cv, certifications } from '../data/site';
 ---
 <Base title={`${profile.name}, CV`} description={`CV of ${profile.name}, Senior Cloud Platform Engineer.`}>
@@ -9,6 +10,7 @@ import { profile, cv, certifications } from '../data/site';
         <a class="brand" href="/">{profile.name}</a>
         <nav aria-label="CV">
           <a href="/">Back to portfolio</a>
+          <ThemeToggle />
           <a class="btn sm" href={cv.pdf} download>Download PDF</a>
         </nav>
       </div>
