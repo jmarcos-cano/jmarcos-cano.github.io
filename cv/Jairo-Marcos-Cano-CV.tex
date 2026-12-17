@@ -1,0 +1,128 @@
+%% Jairo Marcos Cano - CV (public version, no phone number)
+%% Styled after the Google Docs CV: EB Garamond, small-caps headings, grey meta lines.
+%% Build: lualatex Jairo-Marcos-Cano-CV.tex   (needs the ebgaramond package)
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[top=0.6in,bottom=0.6in,left=0.75in,right=0.75in]{geometry}
+\usepackage{fontspec}
+\setmainfont{EBGaramond}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,urlcolor=gray,linkcolor=gray,pdftitle={Jairo Marcos Cano - CV},pdfauthor={Jairo Marcos Cano},pdfsubject={Resume}]{hyperref}
+
+\definecolor{meta}{gray}{0.4}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+
+\titleformat{\section}{\Large\scshape\bfseries}{}{0pt}{}[\vspace{-5pt}{\color{meta!40}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label=\textbullet}
+
+% \role{Title}{dates}{Organisation}{place}
+\newcommand{\role}[4]{\needspace{5\baselineskip}\vspace{5pt}{\bfseries #1}\hfill{\color{meta}\itshape #2}\\[-1pt]{\color{meta}\itshape #3 \textbar\ #4}\par\vspace{2pt}}
+\newcommand{\competency}[2]{\item \textbf{#1}: #2}
+
+\begin{document}
+
+\begin{center}
+{\color{meta}\scshape\small Senior Cloud Platform Engineer\par}
+\vspace{2pt}
+{\fontsize{27}{30}\selectfont Jairo Marcos Cano\par}
+\vspace{3pt}
+{\color{meta}\small Guatemala City, Guatemala \textbar\ \href{mailto:jmarcos.cano@gmail.com}{jmarcos.cano@gmail.com} \textbar\ \href{https://linkedin.com/in/marcos-cano-804a1787}{linkedin.com/in/marcos-cano-804a1787} \textbar\ \href{https://github.com/jmarcos-cano}{github.com/jmarcos-cano}\par}
+\end{center}
+
+\section*{Summary}
+Senior cloud platform engineer with more than 12 years in infrastructure, DevOps and cloud. Own the Terraform-defined infrastructure for a domain on Geotab's company-wide Google Cloud platform: multi-region GKE, GitOps with Argo CD and Helm, and a 34\% cloud cost reduction. Led the migration off on-premises data centers and AWS, and designed an Azure Landing Zones foundation for a healthcare company. Use AI agents, including Claude Code, daily to write, review and maintain infrastructure code.
+
+\section*{Core Competencies}
+\begin{itemize}
+\competency{Cloud and Platform Engineering}{Google Cloud (GKE), Microsoft Azure (Landing Zones), AWS; cloud migration, cost optimization and governance.}
+\competency{Infrastructure as Code and GitOps}{Terraform, Terragrunt, reusable module design, Helm, Argo CD.}
+\competency{Kubernetes and Containers}{Kubernetes, GKE, OpenShift, Docker, Istio service mesh.}
+\competency{CI/CD and Automation}{GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef; Go, Python, Node.js, Bash.}
+\competency{AI Platform and AI-Assisted Engineering}{Production LLM voice agent on GKE with Vertex AI (Gemini); local and cloud AI agents, including Claude Code, for infrastructure work.}
+\competency{Leadership and Training}{Leading DevOps and cloud teams; training and bootcamp delivery.}
+\end{itemize}
+
+\section*{Professional Experience}
+
+\role{Senior Cloud Platform Engineer}{2019--Present}{Geotab, ROP Team}{Remote, Guatemala}
+\begin{itemize}
+\item Own the Routing and Optimization domain's infrastructure on Geotab's Google Cloud platform: Terraform modules, infrastructure as code and lifecycle across multi-region GKE clusters in the US, Europe and Asia
+\item Led the migration from on-premises data centers and AWS to microservices on GKE, provisioned with Terraform
+\item Built reusable Terraform modules, Terragrunt-managed environments and Helm charts for every service; rolled out GitOps with Argo CD so every change is reviewed in Git
+\item Configure and operate Istio across the domain's GKE clusters: traffic management, mesh configuration, ingress gateways and Envoy configuration
+\item Built the platform for a production AI voice agent that calls fleet drivers after a service and turns each conversation into CRM records: Terraform module with a WebSocket-capable load balancer, keyless Vertex AI access via Workload Identity, Vault secrets, Cloud SQL and Istio; Helm charts and Argo CD; HPA autoscaling
+\item Moved the agent's Python service from Gemini API keys to Vertex AI, with model selection through configuration, Unleash feature flags and a Hypercorn ASGI server
+\item Cut Google Cloud costs by 34\% in 2026 and handle governance for the domain's infrastructure
+\item Use agentic engineering daily with local and cloud AI agents to write, review and maintain infrastructure code
+\end{itemize}
+
+\role{Head of DevOps and Cloud Engineering (contract)}{2023--2026}{Olinqua}{Remote, Australia}
+\begin{itemize}
+\item Built CI/CD pipelines for healthcare products that had no automated builds or deployments
+\item Automated infrastructure provisioning for new partners and customers with infrastructure as code
+\item Designed and implemented an Azure Landing Zones architecture for networking, identity, governance and security
+\item Cut Azure costs by about 20\% by optimizing the VM infrastructure
+\end{itemize}
+
+\role{Founder and Principal Consultant}{2020--2024}{kontinu.io}{Guatemala and Latin America}
+\begin{itemize}
+\item Consulting and training on DevOps, Kubernetes and cloud-native delivery for banks, a global customer-experience company and IT services companies
+\item Ran free five-day Docker, containers and Kubernetes bootcamps for engineers across Latin America, close to 300 attendees
+\end{itemize}
+
+\role{Head of DevOps and Cloud Engineering}{2021--2023}{Dedalus (began at DXC Technology)}{Remote, Guatemala}
+\begin{itemize}
+\item Standardized how several healthcare product teams build, test, release and monitor software; introduced CI/CD and made GitLab the shared platform
+\item Brought Docker into development and deployments on OpenShift and trained teams in cloud-native delivery
+\item Led a consolidation plan for shared CI/CD, containers, Kubernetes, OpenShift and infrastructure as code after the acquisition
+\end{itemize}
+
+\role{DevOps Engineer, then Senior DevOps Engineer}{2017--2019}{mobi / BSM Technologies}{Guatemala}
+\begin{itemize}
+\item Rebuilt the delivery pipeline around one-click deployments, moving from a release every few weeks to daily releases
+\item Migrated about 30 microservices to Docker orchestration and built a self-service DevOps platform for internal developers
+\end{itemize}
+
+\section*{Education}
+\role{MSc in Computer Networks and Information Security}{2010--2012}{Universidad Galileo}{Guatemala City, Guatemala}
+Magna Cum Laude, GPA 92\%. Network monitoring, intrusion detection, VoIP architecture, Linux routing and firewalls.
+
+\role{BSc in Computer Networks and Telecommunications Engineering}{2007--2010}{Universidad Galileo}{Guatemala City, Guatemala}
+CCNA and CCNP coursework, Linux administration, embedded systems, VoIP.
+
+\section*{Certifications}
+\begin{itemize}
+\competency{Cloud (AWS)}{AWS Certified Solutions Architect -- Associate (SAA-C03), 2026.}
+\competency{Infrastructure as Code}{HashiCorp Certified: Terraform Associate (004), 2026.}
+\competency{Kubernetes (CNCF)}{Kubernetes and Cloud Native Associate (KCNA), 2026.}
+\competency{Earlier (expired)}{CKA and CKAD (2021); Docker Certified Associate and Certified ScrumMaster (2017); Certified Jenkins Engineer (2016).}
+\end{itemize}
+
+\section*{Languages}
+Spanish (native), English (native-level reading and comprehension).
+
+\section*{Publications}
+\begin{itemize}
+\item To, M. A., Cano, M., Biba, P. (2015). Dockemu - A network emulation tool. 29th IEEE International Conference on Advanced Information Networking and Applications (AINA 2015).
+\item Rodas, O., To, M. A. (2015). A study on network security monitoring for the Hybrid Classification-based Intrusion Prevention Systems. International Journal of Space-Based and Situated Computing.
+\end{itemize}
+
+\section*{Honors and Awards}
+\begin{itemize}
+\item \textbf{Honorable mention for community leadership} -- DockerCon 2020, for leading Docker Guatemala (2020).
+\item \textbf{Second place} -- Freescale Cup Guatemala (2013).
+\item \textbf{First place} -- Algorithm Contest, FIT (2012).
+\end{itemize}
+
+\section*{References}
+Available upon request.
+
+\end{document}
