@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jmarcos-cano.github.io/sitemap-index.xml
