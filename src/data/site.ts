@@ -190,7 +190,7 @@ export const certifications = {
   expired: 'CKA and CKAD (2021); Docker Certified Associate and Certified ScrumMaster (2017); Certified Jenkins Engineer (2016)',
 };
 
-// Set to `null` to hide the block once the repo exists (then add the link here).
+// Set back to an object with title, text and bullets once the public reference repo exists.
 export const wip: { title: string; text: string; bullets: string[] } | null = null;
 
 // The /cv page. Wording mirrors ai-job-search/cv/main_example.tex; keep titles and dates in sync with it.
