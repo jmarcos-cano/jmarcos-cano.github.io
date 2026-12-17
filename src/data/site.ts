@@ -6,7 +6,7 @@ export const profile = {
   thesis: 'Platform engineer with more than twelve years in infrastructure, DevOps and cloud.',
   thesisHighlight: 'infrastructure, DevOps and cloud', // wrapped in a highlight in the hero headline
   short:
-    'Senior Cloud Platform Engineer at Geotab, running infrastructure for the Routing and Optimization domain.',
+    'Senior cloud platform engineer and consultant. I help teams adopt cloud native technologies, move to Kubernetes, automate delivery and keep cloud costs under control.',
   intro:
     'Senior Cloud Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
