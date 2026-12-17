@@ -3,8 +3,8 @@
 export const profile = {
   name: 'Jairo Marcos Cano',
   location: 'Guatemala City',
-  thesis: 'Platform engineer with more than twelve years in infrastructure, DevOps and cloud.',
-  thesisHighlight: 'infrastructure, DevOps and cloud', // wrapped in a highlight in the hero headline
+  thesis: "I'm a cloud platform engineer with 12+ years of experience across cloud providers, infrastructure, DevOps and Kubernetes.",
+  thesisHighlight: 'cloud providers, infrastructure, DevOps and Kubernetes', // wrapped in a highlight in the hero headline
   short:
     'Senior cloud platform engineer and consultant. I help teams adopt cloud native technologies, move to Kubernetes, automate delivery and keep cloud costs under control.',
   intro:
