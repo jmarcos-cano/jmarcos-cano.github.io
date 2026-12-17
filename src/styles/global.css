@@ -94,6 +94,9 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .meta { margin-top: 10px; font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
 .sub { max-width: 52ch; margin-top: 14px; color: var(--ink-2); }
 
+/* About: short paragraph beside a sticky heading (uses .split) */
+.about-text { max-width: 44ch; font-size: 1.25rem; line-height: 1.55; }
+
 /* Work: ruled rows, no boxes */
 .cases { margin-top: clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--line); }
 .case { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(28px, 5vw, 72px); padding-block: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--line); }
