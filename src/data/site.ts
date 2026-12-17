@@ -6,16 +6,16 @@ export const profile = {
   thesis: 'Platform engineer with more than twelve years in infrastructure, DevOps and cloud.',
   thesisHighlight: 'infrastructure, DevOps and cloud', // wrapped in a highlight in the hero headline
   short:
-    'Senior Platform Engineer at Geotab, running infrastructure for the Routing and Optimization domain.',
+    'Senior Cloud Platform Engineer at Geotab, running infrastructure for the Routing and Optimization domain.',
   intro:
-    'Senior Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
+    'Senior Cloud Platform Engineer with more than 12 years in infrastructure, DevOps and cloud. At <strong>Geotab</strong> I own the infrastructure for the Routing and Optimization domain on the company-wide Google Cloud and GKE platform: Terraform modules, infrastructure as code and lifecycle. Before that I rebuilt delivery pipelines, taught computer science, and ran bootcamps for banks and global IT firms.',
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
-  tagline: 'Open to platform engineering and DevOps roles.',
-  title: 'Jairo Marcos Cano, Platform Engineer',
+  tagline: 'Open to platform engineering, AI platform and DevOps roles. Remote from Guatemala, open to worldwide teams.',
+  title: 'Jairo Marcos Cano, Senior Cloud Platform Engineer',
   description:
-    'Portfolio of Jairo Marcos Cano, Senior Platform Engineer: GKE, Terraform, GitOps and cloud cost work.',
+    'Portfolio of Jairo Marcos Cano, Senior Cloud Platform Engineer: GKE, Terraform, GitOps, AI platform and cloud cost work.',
 };
 
 // A fact can carry a small drawing that explains the number. It animates in on scroll and is static with reduced motion.
@@ -43,7 +43,7 @@ export const work = {
     'The code and internal systems stay at the company. These write-ups cover the problem, the decisions and the outcome, with system names generalized.',
   cases: [
     {
-      where: 'Geotab, Senior Platform Engineer, 2019 - present',
+      where: 'Geotab, Senior Cloud Platform Engineer, 2019 - present',
       title: 'Leaving the data center for GKE',
       facts: [
         { value: '3', label: 'regions, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 1 } },
@@ -114,7 +114,7 @@ export const earlier = {
   label: '2015 - 2023',
   items: [
     {
-      kicker: 'Cloud Engineering and DevOps Lead (contract), DXC healthcare software business, later Dedalus, 2021 - 2023',
+      kicker: 'Head of DevOps and Cloud Engineering (contract), DXC Technology, later Dedalus, Dec 2021 - Jan 2023',
       title: 'One delivery standard for healthcare teams',
       text: 'Hired to standardize how several healthcare product teams build, test, release and monitor software as the business moved to SaaS. Introduced CI/CD, made GitLab the shared source control and brought Docker to OpenShift. After Dedalus took over the business, I assessed teams with very different setups and led a consolidation plan for shared CI/CD, containers and infrastructure as code.',
     },
@@ -161,19 +161,20 @@ export const stack = {
     ['Kubernetes and GitOps', 'Kubernetes, GKE, OpenShift, Helm, Argo CD, Docker'],
     ['Service mesh', 'Istio: traffic management, mesh configuration, ingress gateways, Envoy configuration'],
     ['CI/CD', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef'],
-    ['AI-assisted engineering', 'Orchestrating local and cloud AI agents for infrastructure and platform work'],
+    ['AI platform', 'Vertex AI (Gemini), Workload Identity, Unleash feature flags, Hypercorn'],
+    ['AI-assisted engineering', 'Orchestrating local and cloud AI agents, including Claude Code, for infrastructure and platform work'],
     ['Programming', 'Go, Python, Node.js, Bash, Java, C'],
   ] as [string, string][],
 };
 
-// Set to `null` to hide the block once the repo exists (then add the link here).
-export const wip: { title: string; text: string; bullets: string[] } | null = {
-  title: 'Reference platform on GitHub',
-  text: 'A small public repo that rebuilds the patterns above from scratch, with no company code:',
-  bullets: [
-    'A Terraform module for a GKE cluster',
-    'Argo CD managing a sample service through Helm',
-    'A policy-as-code guardrail that blocks an unsafe change before it merges',
-    'Cost labels on every resource',
+export const certifications = {
+  active: [
+    'AWS Certified Solutions Architect - Associate (SAA-C03), 2026',
+    'HashiCorp Certified: Terraform Associate (004), 2026',
+    'CNCF Kubernetes and Cloud Native Associate (KCNA), 2026',
   ],
+  expired: 'CKA and CKAD (2021); Docker Certified Associate and Certified ScrumMaster (2017); Certified Jenkins Engineer (2016)',
 };
+
+// Set to `null` to hide the block once the repo exists (then add the link here).
+export const wip: { title: string; text: string; bullets: string[] } | null = null;

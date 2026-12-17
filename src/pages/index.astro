@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import ItemGrid from '../components/ItemGrid.astro';
 import { existsSync } from 'node:fs';
-import { profile, work, earlier, teaching, stack, wip } from '../data/site';
+import { profile, work, earlier, teaching, stack, wip, certifications } from '../data/site';
 
 // Drop a photo at public/portrait.jpg. Without one, the slot collapses.
 const hasPortrait = existsSync('public/portrait.jpg');
@@ -69,6 +69,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <dl class="stack">
         {stack.rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
+      <p class="meta">Certifications: {certifications.active.join('; ')}</p>
     </section>
   </main>
 
