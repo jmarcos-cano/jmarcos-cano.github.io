@@ -77,9 +77,9 @@ export const work = {
       problem:
         'Infrastructure for dozens of services across several regions needs to look the same everywhere, and every change needs an owner and a record.',
       approach:
-        'Reusable Terraform modules define the building blocks. Terragrunt manages each environment on top of them. Helm charts describe every service, and Argo CD applies them, so Git is the only way a change reaches an environment.',
+        'Reusable Terraform modules define the building blocks, with Terragrunt managing each environment on top of them. Infrastructure changes are planned and applied by Atlantis from a merge request. Helm charts describe every service, and Argo CD in Kubernetes syncs them from a GitOps repository. Both paths start in Git.',
       outcome:
-        'Every change to every environment is made and reviewed through Git. New environments and services come from the same modules instead of hand-built copies.',
+        'Every change to every environment is made and reviewed through Git, whether it is infrastructure or an application. New environments and services come from the same modules instead of hand-built copies.',
       chips: ['Terraform', 'Terragrunt', 'Helm', 'Argo CD', 'GitOps'],
       flow: true,
     },
@@ -110,14 +110,19 @@ export const work = {
 
 export const flow = {
   label:
-    'Generic platform flow: a pull request in Git is applied by Terraform and Terragrunt to Google Cloud, and by Argo CD with Helm to the GKE clusters.',
+    'Generic platform flow, two paths that both start in Git. Infrastructure: a Terraform change is planned on the merge request, approved, merged and applied by Atlantis to Google Cloud. Applications: a Helm or config change in a GitOps repository is reviewed, merged and synced by Argo CD in Kubernetes to GKE.',
   title: 'How a change reaches production',
   note: 'Generic diagram of the pattern. No internal system names.',
-  nodes: [
-    { tag: 'GIT', text: 'Pull request, review, merge' },
-    { tag: 'TERRAGRUNT', text: 'Environment config on shared Terraform modules' },
-    { tag: 'ARGO CD', text: 'Syncs Helm charts for each service' },
-    { tag: 'GKE', text: 'Clusters in US, Europe and Asia' },
+  stages: ['Pull request', 'Review', 'Merge', 'Apply or sync', 'Lands on'],
+  lanes: [
+    {
+      name: 'Infrastructure',
+      cells: ['Terraform change in Git', 'Atlantis posts the plan', 'Approved and merged', 'Atlantis applies', 'Google Cloud'],
+    },
+    {
+      name: 'Applications',
+      cells: ['Helm or config change in a GitOps repo', 'Diff reviewed', 'Merged', 'Argo CD syncs in Kubernetes', 'GKE, rolled out rapid, rc, stable'],
+    },
   ],
 };
 
