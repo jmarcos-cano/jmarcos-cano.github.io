@@ -25,7 +25,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
           <a href="#certs" data-sections="certs">Certs</a>
           <a href="/cv">CV</a>
           <ThemeToggle />
-          <a class="btn sm" href={`mailto:${profile.email}`}>Email me</a>
+          <a class="btn sm" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
         </nav>
         <span class="progress" aria-hidden="true"></span>
       </div>
@@ -39,9 +39,9 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
         <div>
           <p class="lede">{profile.short}</p>
           <div class="actions">
-            <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
-            <a class="btn ghost" href={profile.linkedin}>LinkedIn</a>
-            <a class="btn ghost" href={cv.pdf} download>Download CV</a>
+            <a class="btn" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
+            <a class="btn ghost" href={profile.linkedin} data-goatcounter-click="click-linkedin">LinkedIn</a>
+            <a class="btn ghost" href={cv.pdf} data-goatcounter-click="download-cv" download>Download CV</a>
           </div>
         </div>
         {hasPortrait && (
@@ -92,7 +92,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
         ))}
       </ul>
       <p class="sub">Earlier, now expired: {certifications.expired}.</p>
-      <p class="actions"><a class="btn ghost" href={certifications.credly} rel="noopener">Verify on Credly</a></p>
+      <p class="actions"><a class="btn ghost" href={certifications.credly} data-goatcounter-click="click-credly" rel="noopener">Verify on Credly</a></p>
     </section>
   </main>
 
@@ -100,9 +100,9 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
     <div class="cta">
       <h2>{profile.tagline}</h2>
       <div class="side">
-        <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
+        <a class="btn" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
         <div class="mail"><span id="mail">{profile.email}</span><button class="btn ghost sm" id="copy" type="button">Copy</button></div>
-        <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+        <a href={profile.linkedin} data-goatcounter-click="click-linkedin">{profile.linkedinLabel}</a>
         <a href="/cv">CV (web and PDF)</a>
         <p class="where">{profile.location}</p>
       </div>
