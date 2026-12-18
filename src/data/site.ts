@@ -203,13 +203,13 @@ export const cv = {
   pdf: '/cv/Jairo-Marcos-Cano-CV.pdf',
   github: 'https://github.com/jmarcos-cano',
   summary:
-    "Senior cloud platform engineer with more than 12 years in infrastructure, DevOps and cloud. Own the Terraform-defined infrastructure for a domain on Geotab's company-wide Google Cloud platform: multi-region GKE, GitOps with Argo CD and Helm, and a 34% cloud cost reduction. Led the migration off on-premises data centers and AWS, and designed an Azure Landing Zones foundation for a healthcare company. Use AI agents, including Claude Code, daily to write, review and maintain infrastructure code.",
+    "Senior cloud platform engineer with more than 12 years in infrastructure, DevOps and cloud. Own the Terraform-defined infrastructure for a domain on Geotab's company-wide Google Cloud platform: multi-region GKE, GitOps with Argo CD and Helm, and a 34% cloud cost reduction. Led the migration off on-premises data centers and AWS, and designed an Azure Landing Zones foundation for a healthcare company. Use Claude Code and OpenCode daily, through my own harness that routes work across several models, to write, review and maintain infrastructure code.",
   competencies: [
     ['Cloud and platform engineering', 'Google Cloud (GKE), Microsoft Azure (Landing Zones), AWS; cloud migration, cost optimization and governance.'],
     ['Infrastructure as code and GitOps', 'Terraform, Terragrunt, reusable module design, Helm, Argo CD.'],
     ['Kubernetes and containers', 'Kubernetes, GKE, OpenShift, Docker, Istio service mesh.'],
     ['CI/CD and automation', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef; Go, Python, Node.js, Bash.'],
-    ['AI platform and AI-assisted engineering', 'Production LLM voice agent on GKE with Vertex AI (Gemini); local and cloud AI agents, including Claude Code, for infrastructure work.'],
+    ['AI platform and AI-assisted engineering', 'Production LLM voice agent on GKE with Vertex AI (Gemini); Claude Code and OpenCode through my own multi-model harness, for infrastructure work.'],
     ['Leadership and training', 'Leading DevOps and cloud teams; training and bootcamp delivery.'],
   ] as [string, string][],
   experience: [
@@ -226,7 +226,7 @@ export const cv = {
         'Built the platform for a production AI voice agent that calls fleet drivers after a service and turns each conversation into CRM records: Terraform module with a WebSocket-capable load balancer, keyless Vertex AI access via Workload Identity, Vault secrets, Cloud SQL and Istio; Helm charts and Argo CD; HPA autoscaling',
         "Moved the agent's Python service from Gemini API keys to Vertex AI, with model selection through configuration, Unleash feature flags and a Hypercorn ASGI server",
         "Cut Google Cloud costs by 34% in 2026 and handle governance for the domain's infrastructure",
-        'Use agentic engineering daily with local and cloud AI agents to write, review and maintain infrastructure code',
+        'Use agentic engineering daily with Claude Code and OpenCode, through my own harness that routes work across several models, to write, review and maintain infrastructure code',
       ],
     },
     {
