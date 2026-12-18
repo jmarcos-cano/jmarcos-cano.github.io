@@ -86,6 +86,8 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.02; }
 .flow b { justify-self: start; min-width: 4.5rem; text-align: center; padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-s); color: var(--accent); font: 400 .75rem var(--font-mono); }
 .flow li:last-child b { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 .flow li span { line-height: 1.4; }
+.flow-sub { margin: 20px 0 0; font: 400 .8125rem var(--font-mono); color: var(--accent); }
+.flow-path + .flow-path { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .flow-note { margin-top: 12px; font-size: .875rem; color: var(--ink-2); }
 
 /* Sections */
@@ -266,7 +268,7 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .cv .comp dd { margin: 2px 0 0; }
 
 /* Labels: mono, uppercase, tracked (Baseten-style) */
-.tag, .meta, .kicker, .where, .spec dt, .stack dt, .flow-title, .cv .comp dt { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.tag, .meta, .kicker, .where, .spec dt, .stack dt, .flow-title, .flow-sub, .cv .comp dt { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
 
 /* Earlier work: grey header strip over a pastel body; pastels are used nowhere else */
 .tile .kicker { padding: 16px clamp(22px, 3.4vw, 36px); background: var(--card-head); color: var(--ink-2); text-transform: none; letter-spacing: normal; font-size: .8125rem; }

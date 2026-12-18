@@ -32,11 +32,11 @@ if (hero) {
 type Path = { fig: HTMLElement; wrap: HTMLElement; items: HTMLElement[]; step: HTMLElement | null; y0: number; y1: number; stops: number[]; last: number };
 const paths: Path[] = reduce
   ? []
-  : $$('.flow').map((fig) => ({
-      fig,
-      wrap: fig.querySelector<HTMLElement>('.flow-path')!,
-      items: $$('li', fig),
-      step: fig.querySelector<HTMLElement>('.flow-step'),
+  : $$('.flow-path').map((wrap) => ({
+      fig: wrap.closest<HTMLElement>('.flow')!,
+      wrap,
+      items: $$('li', wrap),
+      step: wrap.querySelector<HTMLElement>('.flow-step'),
       y0: 0, y1: 0, stops: [], last: -1,
     }));
 
