@@ -146,13 +146,15 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .side { display: grid; gap: 16px; justify-items: start; }
 .flow { margin: 28px 0 0; padding: clamp(20px, 3vw, 32px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
 .flow-title { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
-.flow ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.flow ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); }
+.flow { --g: 26px; --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4H24M20 1L24 4L20 7' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E"); }
 .flow .flow-head { margin-top: 16px; font: 400 .75rem var(--font-mono); color: var(--ink-2); }
 .flow-sub { margin: 20px 0 0; font: 400 .8125rem var(--font-mono); color: var(--accent); }
 .flow-path { position: relative; }
 .flow-path + .flow-path { margin-top: 4px; }
 .flow-path li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-s); line-height: 1.35; font-size: .875rem; }
-.flow-path li:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 14px; border-top: 1px solid var(--line-strong); }
+.flow-path li:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: var(--g); height: 8px; margin-top: -4px; background: var(--line-strong); -webkit-mask: var(--arrow) center / 100% 100% no-repeat; mask: var(--arrow) center / 100% 100% no-repeat; }
+.flow-path li:not(:last-child)::before { content: ""; position: absolute; top: 50%; left: 100%; width: 6px; height: 6px; margin: -3px 0 0 0; border-radius: 50%; background: var(--accent); opacity: 0; pointer-events: none; }
 .flow-path li small { display: none; font: 400 .6875rem var(--font-mono); color: var(--ink-2); }
 .flow-path li:last-child { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 .flow-step { display: inline-block; margin-left: 12px; color: var(--accent); white-space: nowrap; }
@@ -160,11 +162,21 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .flow.traced .flow-path li { transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
 .flow.traced .flow-path li:not(.on) { background: transparent; border-color: var(--line); color: var(--ink-2); }
 .flow.traced .flow-path li.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+.flow.traced .flow-path li.on:not(:last-child)::after { background: var(--accent); }
+@keyframes hop { 0% { transform: translateX(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateX(calc(var(--g) - 6px)); opacity: 0; } }
+@keyframes hop-down { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(calc(var(--g) - 6px)); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .flow.traced .flow-path li.on:not(:last-child)::before { animation: hop 1.6s linear infinite; }
+}
 @media (max-width: 760px) {
   .flow .flow-head { display: none; }
-  .flow ol { grid-template-columns: 1fr; gap: 10px; }
+  .flow { --g: 18px; }
+  .flow ol { grid-template-columns: 1fr; }
   .flow-path li small { display: block; }
-  .flow-path li:not(:last-child)::after { top: 100%; left: 24px; width: 0; height: 10px; border-top: 0; border-left: 1px solid var(--line-strong); }
+  .flow-path li:not(:last-child)::after { top: 100%; left: 24px; width: 0; height: var(--g); margin-top: 0; background: none; -webkit-mask: none; mask: none; border-left: 1px solid var(--line-strong); }
+  .flow.traced .flow-path li.on:not(:last-child)::after { background: none; border-left-color: var(--accent); }
+  .flow-path li:not(:last-child)::before { top: 100%; left: 21px; margin: 0; }
+  .flow.traced .flow-path li.on:not(:last-child)::before { animation-name: hop-down; }
 }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 .875rem var(--font-mono); overflow-wrap: anywhere; }
 .where { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
