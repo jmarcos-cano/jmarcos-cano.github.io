@@ -173,13 +173,13 @@ export const teaching = {
 export const stack = {
   heading: 'Stack',
   rows: [
-    ['Cloud', 'Google Cloud (GKE, Workload Identity), Microsoft Azure (Landing Zones), AWS'],
+    ['Cloud', 'Google Cloud (GKE, Cloud SQL), Microsoft Azure (Landing Zones), AWS'],
     ['Infrastructure as code', 'Terraform, Terragrunt, reusable module design'],
-    ['Kubernetes and GitOps', 'Kubernetes, GKE, OpenShift, Helm, Argo CD, Docker'],
-    ['Service mesh', 'Istio: traffic management, mesh configuration, ingress gateways, Envoy configuration'],
-    ['CI/CD and releases', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef, Unleash feature flags'],
+    ['Cloud native tools', 'Kubernetes (GKE, OpenShift), Helm, Argo CD, Flux, Istio, Envoy, KEDA, Prometheus, OpenTelemetry'],
+    ['Secrets and identity', 'HashiCorp Vault, Workload Identity'],
+    ['CI/CD and releases', 'GitLab CI, Jenkins, Octopus Deploy, Ansible, Chef, Docker, Unleash feature flags'],
     ['AI platform', 'Vertex AI (Gemini), production LLM voice agent on GKE'],
-    ['AI-assisted engineering', 'Orchestrating local and cloud AI agents, including Claude Code, for infrastructure and platform work'],
+    ['AI-assisted engineering', 'My own agent harness for platform work, run with OpenCode, herdr and Claude Code'],
     ['Programming', 'Go, Python, Node.js, Bash, Java, C'],
   ] as [string, string][],
 };
