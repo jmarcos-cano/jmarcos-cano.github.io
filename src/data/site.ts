@@ -254,7 +254,7 @@ export const cv = {
     {
       role: 'Head of DevOps and Cloud Engineering',
       employer: 'Dedalus (began at DXC Technology)',
-      place: 'Remote, Guatemala',
+      place: 'Remote / Italy',
       dates: '2021 - 2023',
       bullets: [
         'Standardized how several healthcare product teams build, test, release and monitor software; introduced CI/CD and made GitLab the shared platform',
@@ -265,7 +265,7 @@ export const cv = {
     {
       role: 'DevOps Engineer, then Senior DevOps Engineer',
       employer: 'mobi / BSM Technologies',
-      place: 'Guatemala',
+      place: 'Remote / Austin, Texas',
       dates: '2017 - 2019',
       bullets: [
         'Rebuilt the delivery pipeline around one-click deployments, moving from a release every few weeks to daily releases',
