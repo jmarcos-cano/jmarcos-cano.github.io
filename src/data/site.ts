@@ -110,25 +110,18 @@ export const work = {
 
 export const flow = {
   label:
-    'Generic platform flow, two paths. Infrastructure: Terraform in a Git repository is planned and applied by Atlantis to the cloud provider. Applications: a Helm or config change in a GitOps repository is synced by Argo CD in Kubernetes.',
+    'Generic platform flow, two paths that both start in Git. Infrastructure: a Terraform change is planned on the merge request, approved, merged and applied by Atlantis to Google Cloud. Applications: a Helm or config change in a GitOps repository is reviewed, merged and synced by Argo CD in Kubernetes to GKE.',
   title: 'How a change reaches production',
   note: 'Generic diagram of the pattern. No internal system names.',
-  paths: [
+  stages: ['Pull request', 'Review', 'Merge', 'Apply or sync', 'Lands on'],
+  lanes: [
     {
       name: 'Infrastructure',
-      nodes: [
-        { tag: 'GIT', text: 'Terraform in a repository: merge request, review, merge' },
-        { tag: 'ATLANTIS', text: 'Plans on the merge request, applies after approval' },
-        { tag: 'CLOUD', text: 'Google Cloud: clusters, networking, databases' },
-      ],
+      cells: ['Terraform change in Git', 'Atlantis posts the plan', 'Approved and merged', 'Atlantis applies', 'Google Cloud'],
     },
     {
       name: 'Applications',
-      nodes: [
-        { tag: 'GIT', text: 'Helm chart or config change in a GitOps repository: merge request, review, merge' },
-        { tag: 'ARGO CD', text: 'Runs in Kubernetes and syncs the change' },
-        { tag: 'GKE', text: 'Rolled out through the rapid, rc and stable channels in US, Europe and Asia' },
-      ],
+      cells: ['Helm or config change in a GitOps repo', 'Diff reviewed', 'Merged', 'Argo CD syncs in Kubernetes', 'GKE, rolled out rapid, rc, stable'],
     },
   ],
 };

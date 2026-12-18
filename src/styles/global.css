@@ -78,17 +78,6 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.02; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* The change path as a graph of nodes */
-.flow { margin: 28px 0 0; padding: clamp(20px, 3vw, 32px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
-.flow-title { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
-.flow ol { list-style: none; margin: 16px 0 0; padding: 0; }
-.flow li { position: relative; display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; }
-.flow li + li::before { content: ""; position: absolute; left: 36px; top: -14px; height: 28px; border-left: 1px solid var(--accent); transform-origin: top; }
-.flow b { justify-self: start; min-width: 4.5rem; text-align: center; padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-s); color: var(--accent); font: 400 .75rem var(--font-mono); }
-.flow li:last-child b { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-.flow li span { line-height: 1.4; }
-.flow-sub { margin: 20px 0 0; font: 400 .8125rem var(--font-mono); color: var(--accent); }
-.flow-path + .flow-path { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
-.flow-note { margin-top: 12px; font-size: .875rem; color: var(--ink-2); }
 
 /* Sections */
 .sec { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
@@ -155,6 +144,28 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 .cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); align-items: end; padding: clamp(28px, 5vw, 64px); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--r); }
 .cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); max-width: 16em; }
 .side { display: grid; gap: 16px; justify-items: start; }
+.flow { margin: 28px 0 0; padding: clamp(20px, 3vw, 32px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.flow-title { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
+.flow ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.flow .flow-head { margin-top: 16px; font: 400 .75rem var(--font-mono); color: var(--ink-2); }
+.flow-sub { margin: 20px 0 0; font: 400 .8125rem var(--font-mono); color: var(--accent); }
+.flow-path { position: relative; }
+.flow-path + .flow-path { margin-top: 4px; }
+.flow-path li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-s); line-height: 1.35; font-size: .875rem; }
+.flow-path li:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 14px; border-top: 1px solid var(--line-strong); }
+.flow-path li small { display: none; font: 400 .6875rem var(--font-mono); color: var(--ink-2); }
+.flow-path li:last-child { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.flow-step { display: inline-block; margin-left: 12px; color: var(--accent); white-space: nowrap; }
+.flow-note { margin-top: 12px; font-size: .875rem; color: var(--ink-2); }
+.flow.traced .flow-path li { transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.flow.traced .flow-path li:not(.on) { background: transparent; border-color: var(--line); color: var(--ink-2); }
+.flow.traced .flow-path li.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+@media (max-width: 760px) {
+  .flow .flow-head { display: none; }
+  .flow ol { grid-template-columns: 1fr; gap: 10px; }
+  .flow-path li small { display: block; }
+  .flow-path li:not(:last-child)::after { top: 100%; left: 24px; width: 0; height: 10px; border-top: 0; border-left: 1px solid var(--line-strong); }
+}
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 .875rem var(--font-mono); overflow-wrap: anywhere; }
 .where { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
 
@@ -170,9 +181,6 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 }
 @media (max-width: 560px) {
   .bar { padding-left: 16px; }
-  .flow li { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 12px; }
-  .flow li + li::before { left: 30px; }
-  .flow b { min-width: 0; }
 }
 
 /* Motion: the hero arrives in sequence; panels rise and the path draws as they scroll into view */
@@ -185,7 +193,6 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
   .portrait { animation: rise .8s var(--ease) .24s both; }
   @supports (animation-timeline: view()) {
     .wip, .tile, .row, .cta { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-    .flow:not(.traced) li + li::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% entry 70%; }
   }
 }
 
@@ -237,18 +244,6 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 }
 
 /* The change path, traced by scroll. Only active when motion.ts marks the figure as traced. */
-.flow-step { display: inline-block; margin-left: 12px; color: var(--accent); white-space: nowrap; }
-.flow-path { position: relative; }
-.flow-track, .flow-dot { display: none; }
-.flow.traced .flow-track { display: block; position: absolute; left: var(--x); top: var(--y0); height: calc(var(--y1) - var(--y0)); border-left: 1px dashed var(--line-strong); transform: translateX(-.5px); }
-.flow.traced .flow-track > span { position: absolute; top: 0; left: -1px; width: 1px; height: 100%; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
-.flow.traced .flow-dot { display: block; position: absolute; z-index: 0; left: var(--x); top: calc(var(--y0) + (var(--y1) - var(--y0)) * var(--p, 0)); width: 9px; height: 9px; border-radius: 50%; background: var(--accent); outline: 4px solid var(--panel); transform: translate(-50%, -50%); }
-.flow.traced li + li::before { display: none; }
-.flow.traced li b { position: relative; z-index: 1; background: var(--panel); transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
-.flow.traced li:last-child b { background: var(--panel); border-color: var(--line-strong); color: var(--accent); }
-.flow.traced li span { color: var(--ink-2); transition: color .3s var(--ease); }
-.flow.traced li.on b { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-.flow.traced li.on span { color: var(--ink); }
 
 /* CV page: one readable column; prints black on white without nav or buttons */
 .cv { max-width: 80ch; padding-block: clamp(32px, 6vw, 72px); }

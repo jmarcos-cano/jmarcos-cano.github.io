@@ -3,16 +3,17 @@ import { flow } from '../data/site';
 ---
 <figure class="flow" role="img" aria-label={flow.label}>
   <p class="flow-title">{flow.title}</p>
-  {flow.paths.map((path) => (
+  <ol class="flow-head" aria-hidden="true">
+    {flow.stages.map((st) => <li>{st}</li>)}
+  </ol>
+  {flow.lanes.map((lane) => (
     <div class="flow-path">
-      <p class="flow-sub">{path.name}<span class="flow-step" aria-hidden="true"></span></p>
+      <p class="flow-sub">{lane.name}<span class="flow-step" aria-hidden="true"></span></p>
       <ol>
-        {path.nodes.map((n) => (
-          <li><b>{n.tag}</b><span>{n.text}</span></li>
+        {lane.cells.map((c, i) => (
+          <li><small>{flow.stages[i]}</small><span>{c}</span></li>
         ))}
       </ol>
-      <span class="flow-track" aria-hidden="true"><span></span></span>
-      <span class="flow-dot" aria-hidden="true"></span>
     </div>
   ))}
   <p class="flow-note">{flow.note}</p>
