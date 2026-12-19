@@ -112,10 +112,10 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 
 /* Earlier work: pastel cards (styled in the block after Labels) */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(24px, 3.5vw, 40px); }
-.tile .kicker { min-height: calc(4rem + 36px); } /* two role lines + company line, so bodies align */
+.tile .kicker { min-height: calc(4.5rem + 36px); } /* two role lines + company line, so bodies align */
 .tile { display: flex; flex-direction: column; }
 .kicker { font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
-.tile h3 { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.2; font-weight: 400; color: var(--ink); }
+.tile h3 { font-size: 1.125rem; line-height: 1.2; font-weight: 400; color: var(--ink); }
 .tile p:last-child { margin-top: 14px; max-width: 46ch; color: var(--ink-2); }
 
 /* Teaching: sticky heading, ruled list */
@@ -280,7 +280,7 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 /* Earlier work: grey header strip over a pastel body; pastels are used nowhere else */
 .tile .kicker { padding: 16px clamp(22px, 3.4vw, 36px); background: var(--card-head); color: var(--ink-2); text-transform: none; letter-spacing: normal; font-size: .8125rem; }
 .tile .kicker > span { display: block; }
-.tile .role { margin-bottom: 4px; font: 500 1rem/1.35 var(--font-body); letter-spacing: -.01em; color: var(--ink); }
+.tile .role { margin-bottom: 4px; font: 500 1.25rem/1.3 var(--font-body); letter-spacing: -.01em; color: var(--ink); }
 .tile > div { flex: 1; padding: clamp(22px, 3.4vw, 36px); background: var(--pastel-1); }
 .tile:nth-child(3n+2) > div { background: var(--pastel-2); }
 .tile:nth-child(3n) > div { background: var(--pastel-3); }
