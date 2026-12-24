@@ -1,8 +1,10 @@
-// The soundtrack, synthesised from scratch (no samples, nothing to license). 120 bpm: one bar per year, an impact on each.
-const SR = 48000, T0 = 3.5, END = 27.5;
+// The soundtrack, synthesised from scratch (no samples, nothing to license). 120 bpm: two bars per card, an impact on each.
+const SR = 48000, T0 = 3.5, UNIT = 4;
 const hz = (n) => 440 * 2 ** ((n - 69) / 12);
-export function score(seconds) {
-  const N = seconds * SR, L = new Float32Array(N), R = new Float32Array(N);
+export function score(seconds, pace) {
+  const END = T0 + UNIT * pace.reduce((a, b) => a + b, 0), hits = new Map();
+  pace.reduce((at, p, i) => (hits.set(at, i), at + p * UNIT), T0);
+  const N = Math.round(seconds * SR), L = new Float32Array(N), R = new Float32Array(N);
   let s = 5; const noise = () => ((s = (s * 16807) % 2147483647) / 1073741823.5) - 1;
   const add = (at, dur, fn, gain = 1, pan = 0) => {
     const a = Math.round(at * SR), n = Math.round(dur * SR);
@@ -17,16 +19,19 @@ export function score(seconds) {
   for (let i = 0; i < 40; i++) add(.35 + i * .0288, .02, (t) => noise() * Math.exp(-t * 300), .10 + .06 * ((i * 7) % 3));
   impact(2.05, .5); impact(2.45, .6); whoosh(T0, 1, .9);
   const chords = [[45, 57, 60, 64], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]]; // Am F C G
-  for (let y = 0; y < 12; y++) {
-    const at = T0 + y * 2, c = chords[y % 4], build = y / 11, storm = y === 9 || y === 10;
-    impact(at, .75); if (y < 11) whoosh(at + 2, .8, .6);
+  const bars = (END - T0) / 2;
+  let stop = 0;
+  for (let y = 0; y < bars; y++) {
+    const at = T0 + y * 2, c = chords[y % 4], build = y / (bars - 1);
+    if (hits.has(at)) { stop = hits.get(at); impact(at, .75); if (y) whoosh(at, .8, .6); }
+    const storm = stop === 9 || stop === 10;
     pad(at - .1, 2.3, c, .035 + .012 * build);
     for (let b = 0; b < 8; b++) add(at + b * .25, .22, (t) => (sin(hz(c[0] - 12), t) + .5 * sin(hz(c[0]), t)) * Math.exp(-t * 9), .16 + .05 * build);
-    if (y >= 2) for (let b = 0; b < 4; b++) add(at + b * .5, .3, (t) => Math.sin(2 * Math.PI * (48 * t + 5 * (1 - Math.exp(-t * 40)))) * Math.exp(-t * 12), .42);
-    if (y >= 4) for (let b = 0; b < (storm ? 16 : 8); b++) add(at + b * (storm ? .125 : .25), .04, (t) => noise() * Math.exp(-t * 120), b % 2 ? .07 : .035, .3);
+    if (y >= 4) for (let b = 0; b < 4; b++) add(at + b * .5, .3, (t) => Math.sin(2 * Math.PI * (48 * t + 5 * (1 - Math.exp(-t * 40)))) * Math.exp(-t * 12), .42);
+    if (y >= 8) for (let b = 0; b < (storm ? 16 : 8); b++) add(at + b * (storm ? .125 : .25), .04, (t) => noise() * Math.exp(-t * 120), b % 2 ? .07 : .035, .3);
     for (let b = 0; b < (storm ? 16 : 8); b++) pluck(at + b * (storm ? .125 : .25), c[1 + (b * (storm ? 2 : 1)) % 3] + 12 + (b % 4 === 3 ? 12 : 0), .05 + .035 * build, b % 2 ? .6 : -.6);
   }
-  whoosh(T0 + 22, 4, 1.0); // riser through 2024 and 2025
+  whoosh([...hits].find(([, i]) => i === 11)[0], 4, 1.0); // riser through 2024 and 2025
   impact(END, 1.0); whoosh(END + 3.75, 3.4, .8); impact(END + 3.75, .45);
   pad(END - .1, seconds - END, [33, 45, 52, 57, 60, 64, 71], .035);
   [69, 72, 76, 83].forEach((n, i) => pluck(END + 3.75 + i * .25, n, .10, i % 2 ? .5 : -.5));

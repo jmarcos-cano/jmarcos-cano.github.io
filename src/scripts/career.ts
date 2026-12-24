@@ -1,6 +1,6 @@
 // The /career page: scroll position is time. A small 3D camera flies along a git history drawn on a 2D canvas,
 // two dimensions of data from data/career.ts. Nothing runs while the section is off screen or the scroll is at rest.
-import { career } from '../data/career';
+import { career, length, progressAt, stopAt, yearAt } from '../data/career';
 
 const section = document.getElementById('career');
 const canvas = section?.querySelector('canvas');
@@ -12,7 +12,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
   type P = { x: number; y: number; s: number; D: number };
   const live = root.classList.contains('live');
   const { beats, branches } = career;
-  const N = career.years;
+  const N = career.pace.length, LAST = branches[0].to;
   const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const mix = (a: number, b: number, p: number) => a + (b - a) * p;
   const smooth = (v: number) => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };
@@ -25,14 +25,14 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
   const Z = (u: number) => 1000 * u + 5000 * smooth((u - 8.7) / 2.4);
   const px = (z: number) => 170 * Math.sin(z / 2100);
   const py = (z: number) => 70 * Math.sin(z / 1500 + 1);
-  const words: { s: string; x: number; y: number; z: number; size: number; storm: boolean }[] = [];
-  const put = (s: string, u: number, a: number, r: number, size: number, storm: boolean) =>
-    words.push({ s, z: Z(u), x: Math.cos(a) * r * 1.35, y: Math.sin(a) * r * 0.8, size, storm });
+  const words: { from: number; s: string; x: number; y: number; z: number; size: number; storm: boolean }[] = [];
+  const put = (s: string, u: number, a: number, r: number, size: number, storm: boolean, start: number) =>
+    words.push({ from: start, s, z: Z(u), x: Math.cos(a) * r * 1.35, y: Math.sin(a) * r * 0.8, size, storm });
   for (const { from, to, names } of career.tools) {
     const n = Math.round((to - from) * 9);
-    for (let i = 0; i < n; i++) put(names[i % names.length], from + 0.15 + ((to - from) * (i + rnd() * 0.5)) / n, rnd() * 6.28, 250 + rnd() * 230, 17 + rnd() * 13, false);
+    for (let i = 0; i < n; i++) put(names[i % names.length], from + 0.15 + ((to - from) * (i + rnd() * 0.5)) / n, rnd() * 6.28, 250 + rnd() * 230, 17 + rnd() * 13, false, from);
   }
-  for (let i = 0; i < 120; i++) put(career.storm[i % career.storm.length], 8.95 + 2.05 * (i / 120), i * 2.4 + rnd() * 0.5, 150 + rnd() * 300, 24 + rnd() * 20, true);
+  for (let i = 0; i < 120; i++) put(career.storm[i % career.storm.length], 8.95 + 2.05 * (i / 120), i * 2.4 + rnd() * 0.5, 150 + rnd() * 300, 24 + rnd() * 20, true, 9.1);
   const dust = Array.from({ length: 420 }, () => { const a = rnd() * 6.28, r = 90 + rnd() * 900; return [Math.cos(a) * r, Math.sin(a) * r * 0.7, rnd() * 19500 - 1200, rnd()]; });
 
   /* Size and theme */
@@ -69,9 +69,9 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
     let pos: V = [px(z), py(z), z], f = norm(look), roll = (-(px(z + 300) - px(z - 300)) / 600) * 0.45, focal = focal0;
     const p = smooth(q);
     if (q > 0) { // fly backwards through all of it, then turn to see its shape: across on wide screens, upwards on phones
-      const R = (focal0 * 17600) / (wide ? 0.8 * W : 0.56 * H), yaw = wide ? (Math.PI / 2) * smooth((q - 0.38) / 0.62) : 0;
+      const R = (focal0 * (Z(LAST) + 900)) / (wide ? 0.8 * W : 0.52 * H), yaw = wide ? (Math.PI / 2) * smooth((q - 0.38) / 0.62) : 0;
       const pitch = mix(0, wide ? 1 : 1.42, smooth((q - 0.12) / 0.88)), m = smooth(q * 4);
-      const c = [mix(pos[0], 0, p), mix(pos[1], -150, p), mix(pos[2], Z(12.5) / 2 - 450, smooth(q * 1.05))];
+      const c = [mix(pos[0], 0, p), mix(pos[1], -150, p), mix(pos[2], Z(LAST) / 2 - 450, smooth(q * 1.05))];
       const dir = [-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
       f = norm(f.map((v, i) => mix(v, dir[i], m)));
       pos = c.map((v, i) => v - R * smooth(q * 1.12) * dir[i]) as V; roll *= 1 - m;
@@ -83,7 +83,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
     const a = x - cam.pos[0], b = y - cam.pos[1], c = z - cam.pos[2], q = (v: V) => a * v[0] + b * v[1] + c * v[2], D = q(cam.f);
     if (D < 12) return null;
     const s = cam.focal / D;
-    return { x: W / 2 + q(cam.r) * s, y: H * 0.52 - q(cam.up) * s, s, D };
+    return { x: W / 2 + q(cam.r) * s, y: H * (wide ? 0.52 : 0.52 + 0.05 * cam.p) - q(cam.up) * s, s, D };
   };
   const fog = (D: number) => mix(clamp(1 - D / 5200), 1, smooth(cam.p * 3));
   const txt = (s: string, x: number, y: number, size: number, fill: string, al = 1, weight = 400, align: CanvasTextAlign = 'left') => {
@@ -103,7 +103,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
       g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(e.x + 0.6, e.y); g.stroke();
     }
     // rails are written a little ahead of the camera
-    const head = cam.p > 0 ? N + 0.5 : Math.min(N + 0.5, uAt(k) + 1.7);
+    const head = cam.p > 0 ? LAST : Math.min(LAST, uAt(k) + 1.7);
     g.lineCap = 'butt';
     branches.forEach((b, i) => {
       let prev: P | null = null;
@@ -125,10 +125,10 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
     for (const w of words) {
       const p = proj(px(w.z) + w.x, py(w.z) + w.y, w.z);
       if (!p) continue;
-      const a = (w.storm ? smooth((k - 8.2) / 0.7) : 0.6) * fog(p.D) * smooth((p.D - 60) / 160) * on * (1 - smooth((cam.p - 0.25) * 3)), size = w.size * p.s;
+      const a = (w.storm ? 1 : 0.6) * smooth((k - w.from + 0.3) / 0.4) * fog(p.D) * smooth((p.D - 60) / 160) * on * (1 - smooth((cam.p - 0.25) * 3)), size = w.size * p.s;
       if (a > 0.02 && size > 4 && size < 300 && Math.abs(p.x - W / 2) < W) items.push([p.D, () => txt(w.s, p.x, p.y, size, w.storm ? C.ink : C.ink2, a, 500, 'center')]);
     }
-    for (let y = 0; y < N; y++) { // year gates: numerals you fly through
+    for (let y = 0; y < career.years; y++) { // year gates: numerals you fly through
       const z = Z(y), p = proj(px(z), py(z) + 45, z);
       if (!p) continue;
       const a = fog(p.D) * smooth((p.D - 20) / 140) * on * (1 - smooth((cam.p - 0.3) * 4)) * mix(0.05, 0.9, cam.p > 0 ? 0.7 : smooth((k - y + 0.32) / 0.25)), size = (wide ? 250 : 130) * p.s;
@@ -164,11 +164,19 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
         }
         const role = '+ ' + b.role;
         txt(role.slice(0, Math.ceil(role.length * clamp((d - 0.02) / 0.22))), -112, y, 9.6, col, vis, 600);
-        txt(b.line, -112, y + 23, b.line.length > 20 ? 15 : 18, C.ink, vis * smooth((d - 0.12) / 0.16), 600);
+        b.line.forEach((l, j) => txt(l, -112, y + 21 + j * 17, 14, C.ink, vis * smooth((d - 0.08) / 0.14), 600));
         g.restore();
       }]);
     });
     items.sort((a, b) => b[0] - a[0]).forEach((i) => i[1]());
+
+    // name the storm of tools, so 2024 and 2025 say something
+    const st = win(k, 9, 11.05, 0.25, 0.25);
+    if (st > 0) {
+      const size = wide ? 30 : 19, w = career.stormTitle.length * size * 0.62 + 40, y = H * 0.52;
+      g.globalAlpha = st * 0.92; g.fillStyle = C.bg; g.fillRect(W / 2 - w / 2, y - size * 1.25, w, size * 1.9);
+      txt(career.stormTitle, W / 2, y, size, C.ink, st, 600, 'center');
+    }
 
     // the finished graph
     const e = smooth((q - 0.86) / 0.14);
@@ -179,14 +187,14 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
         const p = proj(...rail(b, wide ? Math.min((b.from + b.to) / 2, 8.6) : (b.from + b.to) / 2));
         if (p) wide ? txt(b.name, p.x, p.y + (b.side < 0 ? -16 : 28), small + 1, C.branch[i], e, 600, 'center') : txt(b.name, p.x + b.side * 10, p.y + 4, small, C.branch[i], e, 600, b.side < 0 ? 'right' : 'left');
       });
-      for (let y = 0; y < N; y++) {
+      for (let y = 0; y < career.years; y++) {
         const p = proj(...rail(branches[0], y + 0.02));
         if (!p) continue;
         g.globalAlpha = e; g.fillStyle = C.bg; g.strokeStyle = C.branch[0]; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, 5, 0, 7); g.fill(); g.stroke();
-        if (y % 2 === 0 || y === N - 1) wide ? txt(String(career.firstYear + y), p.x, p.y + 25, small - 2, C.ink2, e, 500, 'center') : txt(String(career.firstYear + y), p.x + 10, p.y + 4, small - 1, C.ink2, e, 500);
+        if (y % 2 === 0 || y === career.years - 1) wide ? txt(String(career.firstYear + y), p.x, p.y + 25, small - 2, C.ink2, e, 500, 'center') : txt(String(career.firstYear + y), p.x + 10, p.y + 4, small - 1, C.ink2, e, 500);
       }
-      const h = proj(...rail(branches[0], N + 0.5));
-      if (h) { g.globalAlpha = e; g.fillStyle = C.branch[0]; g.beginPath(); g.arc(h.x, h.y, 7, 0, 7); g.fill(); g.globalAlpha = e * 0.25; g.beginPath(); g.arc(h.x, h.y, 15, 0, 7); g.fill(); txt('HEAD', h.x, h.y - 22, small + 1, C.branch[0], e, 700, 'center'); }
+      const h = proj(...rail(branches[0], LAST));
+      if (h) { g.globalAlpha = e; g.fillStyle = C.branch[0]; g.beginPath(); g.arc(h.x, h.y, 7, 0, 7); g.fill(); g.globalAlpha = e * 0.25; g.beginPath(); g.arc(h.x, h.y, 15, 0, 7); g.fill(); txt('Today', h.x, h.y - 22, small + 1, C.branch[0], e, 700, 'center'); }
     }
   }
 
@@ -210,15 +218,15 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
     last = now;
     cur = Math.abs(to - from) < 0.00005 ? to : from + (to - from) * (1 - Math.exp(-dt * 10)); // eases steppy wheels into a glide
     // scroll: title, then twelve years, then the pull-back, then a short hold
-    const at = (s: number) => clamp((s - 0.035) / 0.765) * N, k = at(cur), q = clamp((cur - 0.8) / 0.155);
+    const at = (s: number) => stopAt(clamp((s - 0.035) / 0.785) * length), k = at(cur), q = clamp((cur - 0.82) / 0.135);
     if (cur !== from || dirty) {
       dirty = false;
       draw(cur < 0.035 ? (cur / 0.035 - 1) * 0.6 : k, q, (Z(uAt(k)) - Z(uAt(at(from)))) / dt, smooth(0.35 + cur / 0.03));
       title.style.opacity = String(1 - smooth(cur / 0.03)); title.style.transform = `scale(${1 + 0.5 * smooth(cur / 0.035)})`;
       closing.style.opacity = String(smooth((q - 0.9) / 0.1));
-      const y = String(career.firstYear + Math.min(N - 1, Math.floor(k)));
+      const y = String(yearAt(k));
       if (year.textContent !== y) year.textContent = y;
-      bar.style.setProperty('--k', String(k / N));
+      bar.style.setProperty('--k', String(progressAt(k)));
     }
     if (visible && cur !== to) wake();
   }

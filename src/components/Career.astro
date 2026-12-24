@@ -8,7 +8,7 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
   <div class="career-stage">
     <div class="career-title"><h1>{career.heading}</h1><p>{career.intro}</p></div>
     <canvas aria-hidden="true"></canvas>
-    <p class="career-end" aria-hidden="true">{career.closing}</p>
+    <div class="career-end" aria-hidden="true"><p>{career.closing}</p><small>{career.legend}</small></div>
     <div class="career-hud">
       <b aria-hidden="true">{career.firstYear}</b>
       <span class="career-bar" aria-hidden="true">{ticks.map((i) => <i style={`left:${(i / career.years) * 100}%`}></i>)}</span>
@@ -19,7 +19,7 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
 <section id="roles" class="sec wrap">
   <h2>The same history, as a list</h2>
   <ol class="career-list">
-    {career.beats.map((b) => <li><small>{b.when}</small><strong>{b.role}</strong><span>{b.line}</span></li>)}
+    {career.beats.map((b) => <li><small>{b.when}</small><strong>{b.role}</strong><span>{b.line.join(' ')}</span></li>)}
   </ol>
   <p class="actions"><a class="btn" href="/#work">See selected work</a><a class="btn ghost" href="/cv">Read the CV</a></p>
 </section>
@@ -34,7 +34,9 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
   .career-title { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; gap: 16px; padding: 90px 16px 0; text-align: center; pointer-events: none; }
   .career-title h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); }
   .career-title p { font: 400 .875rem var(--font-mono); color: var(--ink-2); }
-  .career-end { position: absolute; top: clamp(100px, 16svh, 170px); left: 0; right: 0; padding-inline: 16px; text-align: center; font: 400 clamp(1.6rem, 4.2vw, 3.2rem)/1.1 var(--font-display); letter-spacing: -.04em; opacity: 0; }
+  .career-end { position: absolute; top: clamp(100px, 16svh, 170px); left: 0; right: 0; padding-inline: 16px; text-align: center; font: 400 clamp(1.6rem, 4.2vw, 3.2rem)/1.1 var(--font-display); letter-spacing: -.04em; opacity: 0; pointer-events: none; }
+  .career-end small { display: block; margin-top: 12px; font: 400 .875rem var(--font-mono); letter-spacing: 0; color: var(--ink-2); }
+  .career:not(.live) .career-end { display: none; }
   .career-hud { position: absolute; left: max(16px, 4vw); right: max(16px, 4vw); bottom: 24px; display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); font: 400 .8125rem var(--font-mono); }
   .career-hud b { min-width: 4ch; font: 500 clamp(1.4rem, 3vw, 2.1rem) var(--font-mono); }
   .career-hud a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; }
@@ -55,7 +57,7 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
   .career:not(.live) canvas { display: none; }
   .career.still canvas { display: block; position: relative; height: 60svh; -webkit-mask: none; mask: none; }
 
-  .career.live { height: 700svh; }
+  .career.live { height: 850svh; }
   .career.live .career-stage { position: sticky; top: 0; }
 
   @media print {
