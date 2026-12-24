@@ -72,6 +72,17 @@ addEventListener('scroll', onScroll, { passive: true });
 frame();
 
 if (!reduce) {
+  /* Printing shows everything finished, including what was never scrolled to. */
+  let printed = false;
+  const finish = () => {
+    printed = true;
+    for (const el of $$('.pre')) el.classList.remove('pre');
+    for (const b of $$('[data-count]')) b.textContent = b.getAttribute('aria-label');
+    for (const v of $$('.fviz')) v.classList.remove('armed');
+  };
+  addEventListener('beforeprint', finish);
+  matchMedia('print').addEventListener('change', (e) => { if (e.matches) finish(); });
+
   /* Case studies: each part arrives in reading order. Only cases below the fold at load are held back. */
   const reveal = new IntersectionObserver(
     (entries) => {
@@ -92,6 +103,7 @@ if (!reduce) {
 
   /* Headline numbers count up while their drawing builds. */
   const run = (fact: HTMLElement) => {
+    if (printed) return;
     const b = fact.querySelector<HTMLElement>('[data-count]');
     const viz = fact.querySelector<HTMLElement>('.fviz');
     viz?.classList.add('go');
@@ -101,6 +113,7 @@ if (!reduce) {
     const [, pre, num, suf] = m;
     const to = Number(num), t0 = performance.now(), dur = 1400;
     const tick = (t: number) => {
+      if (printed) return;
       const k = clamp((t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
       b.textContent = pre + Math.round(to * e) + suf;
       if (k < 1) requestAnimationFrame(tick);

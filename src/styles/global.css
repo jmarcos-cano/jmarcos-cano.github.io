@@ -194,6 +194,12 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 @media (max-width: 560px) {
   .bar { padding-left: 16px; }
 }
+@media (max-width: 380px) {
+  .bar { gap: 8px; padding: 0 6px 0 10px; }
+  .bar nav { gap: 8px; }
+  .brand, .bar .btn.sm { font-size: .75rem; }
+  .bar .btn.sm { padding: 0 8px; }
+}
 
 /* Motion: the hero arrives in sequence; panels rise and the path draws as they scroll into view */
 @media (prefers-reduced-motion: no-preference) {
@@ -317,7 +323,11 @@ html.theme-wipe::view-transition-old(root), html.theme-wipe::view-transition-new
   :root, :root[data-theme] { color-scheme: light; }
   body { background: #fff; background-image: none; color: #000; }
   .top, .cv-actions { display: none; }
-  .fviz.armed .dim .line { clip-path: none !important; } /* not yet scrolled to: print them drawn */
+  /* nothing waits for a scroll on paper (motion.ts also finishes the numbers) */
+  .rv.pre { opacity: 1; transform: none; transition: none; }
+  .wip, .tile, .row, .cta { animation: none !important; }
+  .fviz.armed .dim .line { clip-path: none !important; }
+  .fviz.armed .marks i, .fviz.armed .cells i { background: var(--accent) !important; border-color: var(--accent) !important; }
   .cv { max-width: none; padding: 0; }
   .cv a { color: #000; text-decoration: none; }
   .cv-contact, .cv .role > p, .cv .comp dt { color: #000; }
