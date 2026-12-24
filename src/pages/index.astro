@@ -101,7 +101,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <h2>{profile.tagline}</h2>
       <div class="side">
         <a class="btn" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
-        <div class="mail"><span id="mail">{profile.email}</span><button class="btn ghost sm" id="copy" type="button">Copy</button></div>
+        <div class="mail"><span id="mail">{profile.email}</span><button class="btn ghost sm" id="copy" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M2 8l4 4 8-9" /></svg><span>Copy</span></button></div>
         <a href={profile.linkedin} data-goatcounter-click="click-linkedin">{profile.linkedinLabel}</a>
         <a href="/cv">CV (web and PDF)</a>
         <p class="where">{profile.location}</p>
@@ -118,11 +118,15 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
   const m = document.getElementById('mail');
   b?.addEventListener('click', () => {
     if (!m) return;
-    const done = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500); };
+    const label = b.querySelector('span')!;
+    const done = () => {
+      b.classList.add('done'); label.textContent = 'Copied';
+      setTimeout(() => { b.classList.remove('done'); label.textContent = 'Copy'; }, 1500);
+    };
     const fallback = () => {
       const r = document.createRange(); r.selectNodeContents(m);
       const s = window.getSelection(); s?.removeAllRanges(); s?.addRange(r);
-      b.textContent = 'Selected';
+      label.textContent = 'Selected';
     };
     try { navigator.clipboard.writeText(m.textContent ?? '').then(done, fallback); } catch { fallback(); }
   });
