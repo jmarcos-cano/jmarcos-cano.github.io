@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Career from '../components/Career.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { profile } from '../data/site';
+import { career } from '../data/career';
+---
+<Base title={`${career.heading} | ${profile.name}`} description={`The career of ${profile.name}, 2015 to today, told as a git history you can scroll through.`}>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav aria-label="Career">
+          <a href="/">Back to portfolio</a>
+          <ThemeToggle />
+          <a class="btn sm" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <Career />
+  </main>
+</Base>

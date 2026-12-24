@@ -1,4 +1,4 @@
-// The career section: scroll position is time. A small 3D camera flies along a git history drawn on a 2D canvas,
+// The /career page: scroll position is time. A small 3D camera flies along a git history drawn on a 2D canvas,
 // two dimensions of data from data/career.ts. Nothing runs while the section is off screen or the scroll is at rest.
 import { career } from '../data/career';
 

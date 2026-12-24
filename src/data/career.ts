@@ -1,4 +1,4 @@
-// The scroll-driven career section: a git history, one stretch of scroll per year from 2015.
+// The /career page: a git history, one stretch of scroll per year from 2015.
 // `u` is the year the entry appears in (0 = 2015). Dates and roles mirror site.ts; keep them in sync.
 export type Beat = { u: number; branch: number; when: string; old?: string; role: string; line: string };
 

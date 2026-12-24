@@ -6,4 +6,5 @@
 
 - [Portfolio](https://jmarcos-cano.github.io/): Experience, selected work, technical background, and certifications.
 - [CV](https://jmarcos-cano.github.io/cv/): Professional experience, education, competencies, and certifications.
+- [Career history](https://jmarcos-cano.github.io/career/): Roles since 2015 as a timeline.
 - [LinkedIn](https://www.linkedin.com/in/marcos-cano-804a1787): Professional profile.

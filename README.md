@@ -32,6 +32,7 @@ After changing `package.json`, rebuild the dev image with `docker compose up --b
 | `src/data/site.ts` | All the text: profile, case studies, teaching, stack. Edit this to change content. |
 | `src/pages/index.astro` | The page layout. |
 | `src/components/` | `CaseStudy`, `Flow` (the generic platform diagram) and `ItemGrid`. |
+| `src/pages/career.astro` | The /career page: 12 years as a git history, driven by scroll. Text and dates are in `src/data/career.ts`, drawing in `src/scripts/career.ts`. |
 | `src/layouts/Base.astro` | `<head>`, fonts, favicon and link-preview tags. |
 | `src/scripts/motion.ts` | Scroll motion: reading progress, current section, the traced change path, case reveal and number count-up. Does nothing with reduced motion. |
 | `src/components/FactViz.astro` | The small drawings under headline numbers, set per fact with `viz` in `site.ts`. |

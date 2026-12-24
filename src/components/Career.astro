@@ -1,33 +1,38 @@
 ---
-// Scroll-driven career section. The list is the content; scripts/career.ts draws it as a flight when motion is allowed.
+// The /career page body: a scroll-driven flight (scripts/career.ts), then the same roles as a plain list.
+// With reduced motion or without scripts, only the finished graph and the list remain.
 import { career } from '../data/career';
 const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
 ---
 <section id="career" class="career" aria-label={career.heading}>
   <div class="career-stage">
-    <div class="career-title"><h2>{career.heading}</h2><p>{career.intro}</p></div>
+    <div class="career-title"><h1>{career.heading}</h1><p>{career.intro}</p></div>
     <canvas aria-hidden="true"></canvas>
     <p class="career-end" aria-hidden="true">{career.closing}</p>
     <div class="career-hud">
       <b aria-hidden="true">{career.firstYear}</b>
       <span class="career-bar" aria-hidden="true">{ticks.map((i) => <i style={`left:${(i / career.years) * 100}%`}></i>)}</span>
-      <a href="#work">Skip</a>
+      <a href="#roles">Skip</a>
     </div>
   </div>
-  <ol class="career-list wrap">
+</section>
+<section id="roles" class="sec wrap">
+  <h2>The same history, as a list</h2>
+  <ol class="career-list">
     {career.beats.map((b) => <li><small>{b.when}</small><strong>{b.role}</strong><span>{b.line}</span></li>)}
   </ol>
+  <p class="actions"><a class="btn" href="/#work">See selected work</a><a class="btn ghost" href="/cv">Read the CV</a></p>
 </section>
 <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('career').classList.add('live')</script>
 <script>import '../scripts/career.ts';</script>
 
 <style>
-  .career { --blue: light-dark(#1c65a6, #6db8ff); --amber: light-dark(#8f5f00, #ffc861); position: relative; border-top: 1px solid var(--line); }
+  .career { --blue: light-dark(#1c65a6, #6db8ff); --amber: light-dark(#8f5f00, #ffc861); position: relative; }
   .career-stage { position: relative; height: 100svh; overflow: hidden; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%;
     -webkit-mask: linear-gradient(transparent 60px, #000 170px calc(100% - 150px), transparent calc(100% - 70px)); mask: linear-gradient(transparent 60px, #000 170px calc(100% - 150px), transparent calc(100% - 70px)); }
   .career-title { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; gap: 16px; padding: 90px 16px 0; text-align: center; pointer-events: none; }
-  .career-title h2 { font-size: clamp(2.2rem, 6vw, 4.5rem); }
+  .career-title h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); }
   .career-title p { font: 400 .875rem var(--font-mono); color: var(--ink-2); }
   .career-end { position: absolute; top: clamp(100px, 16svh, 170px); left: 0; right: 0; padding-inline: 16px; text-align: center; font: 400 clamp(1.6rem, 4.2vw, 3.2rem)/1.1 var(--font-display); letter-spacing: -.04em; opacity: 0; }
   .career-hud { position: absolute; left: max(16px, 4vw); right: max(16px, 4vw); bottom: 24px; display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); font: 400 .8125rem var(--font-mono); }
@@ -36,7 +41,7 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
   .career-bar { position: relative; flex: 1; height: 1px; background: var(--line-strong); }
   .career-bar::before { content: ""; position: absolute; inset: -1px 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--k, 0)); }
   .career-bar i { position: absolute; top: -5px; width: 1px; height: 11px; background: var(--line-strong); }
-  .career-list { list-style: none; margin-block: 0; padding-block: 24px 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 24px; }
+  .career-list { list-style: none; margin: clamp(24px, 3.5vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 24px; }
   .career-list li { display: grid; gap: 4px; align-content: start; }
   .career-list small { font: 400 .75rem var(--font-mono); color: var(--ink-2); }
   .career-list strong { font-weight: 500; }
@@ -52,11 +57,9 @@ const ticks = Array.from({ length: career.years + 1 }, (_, i) => i);
 
   .career.live { height: 700svh; }
   .career.live .career-stage { position: sticky; top: 0; }
-  .career.live .career-list { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
   @media print {
     .career.live { height: auto; }
-    .career.live .career-stage { display: none; }
-    .career.live .career-list { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-block: 24px; }
+    .career.live .career-stage { display: none; } /* the list below prints */
   }
 </style>
