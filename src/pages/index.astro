@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CaseStudy from '../components/CaseStudy.astro';
+import Career from '../components/Career.astro';
 import ItemGrid from '../components/ItemGrid.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { existsSync } from 'node:fs';
@@ -54,6 +55,8 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <div class="head"><h2>About</h2></div>
       <p class="about-text" set:html={profile.intro} />
     </section>
+
+    <Career />
 
     <section id="work" class="sec wrap">
       <h2>{work.heading}</h2>
