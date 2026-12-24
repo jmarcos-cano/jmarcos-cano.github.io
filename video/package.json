@@ -1,0 +1,14 @@
+{
+  "name": "platform-video",
+  "version": "1.0.0",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
