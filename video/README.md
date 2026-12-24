@@ -11,3 +11,15 @@ npm run render -- 5 17 27 # single frames, to check a change
 
 Needs `ffmpeg` on the PATH and a Playwright Chromium (`npx playwright install chromium`).
 Text and timing are in `scene.html`; the wording mirrors `flow` in `../src/data/site.ts`.
+
+## Career film: "12 years. 24 seconds."
+
+A 35 second widescreen film with sound: the career as a git history, flown through at two seconds per year.
+
+```sh
+node career.mjs          # out/career.mp4
+node career.mjs 6.6 34   # single frames, to check a change
+```
+
+Text and timing are in `career.html` (`beats`, `tools`, `branches`), mirroring `../src/data/site.ts`.
+The soundtrack is synthesised in `career-score.mjs`, so there is no music to license.
