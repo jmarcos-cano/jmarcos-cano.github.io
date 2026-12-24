@@ -1,7 +1,7 @@
 # Deploy paths video
 
-A 28 second square video of the "How a change reaches production" diagram: the infrastructure path,
-then the app and config update path, then both.
+A 30 second widescreen video of the "How a change reaches production" diagram. A 3D camera follows the infrastructure path,
+then the app and config update path, then pulls back to show both.
 
 ```sh
 npm install

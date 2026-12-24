@@ -1,53 +1,134 @@
 <!doctype html><meta charset="utf-8">
 <style>
 @font-face{font-family:GM;src:url(node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2)}
-body{margin:0;width:1080px;height:1080px;overflow:hidden}
-svg{display:block;background:#fcfdfc}text{font-family:GM,monospace;fill:#0a0c0a}
+body{margin:0;overflow:hidden;background:#15181c}canvas{display:block}
 </style>
-<svg id="v" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<canvas id="c" width="1920" height="1080"></canvas>
 <script>
-// Frame = seek(t). No clocks or randomness, so every render is identical.
-// Wording mirrors `flow` in src/data/site.ts.
-const C={ink:'#0a0c0a',ink2:'#575d56',acc:'#0b7a3a',abg:'#d7face',line:'#e3eae1',ls:'#a2ae9d',panel:'#f6f8f5',bg:'#fcfdfc'};
-const DURATION=28;
+// Frame = seek(t). No clocks or unseeded randomness, so every render is identical.
+// A small 3D camera over two pipelines; wording mirrors `flow` in src/data/site.ts.
+const W=1920,H=1080,F=1600,DURATION=30,STEP=1.7;
+const g=document.getElementById('c').getContext('2d');
+const C={bg:'#15181c',panel:'#1b1f24',ink:'#eef2f6',ink2:'#a0aab6',ls:'#4a525c',acc:'#19e76e',abg:'#12261c'};
 const lanes=[
- {n:'1',name:'INFRASTRUCTURE',x:290,start:3,cells:[['Terraform change','in Git'],['Atlantis posts','the plan'],['Approved','and merged'],['Atlantis applies'],['Google Cloud']]},
- {n:'2',name:'APP + CONFIG UPDATES',x:790,start:12,cells:[['Helm or config','change in Git'],['Diff reviewed'],['Merged'],['Argo CD syncs'],['GKE','rapid · rc · stable']]}];
-const ys=[250,385,520,655,790],W=420,H=96,STEP=1.7;
-const caps=[[0,'How a change reaches production','Two paths. Both start in Git.'],
- [3,'Path 1: Infrastructure','A Terraform change opens a pull request'],[4.7,'Path 1: Infrastructure','Atlantis posts the plan for review'],
- [6.4,'Path 1: Infrastructure','Approved, then merged'],[8.1,'Path 1: Infrastructure','Atlantis applies it'],[9.8,'Path 1: Infrastructure','It lands on Google Cloud'],
- [12,'Path 2: App and config updates','A Helm or config change, in a GitOps repo'],[13.7,'Path 2: App and config updates','The diff is reviewed'],
- [15.4,'Path 2: App and config updates','Merged'],[17.1,'Path 2: App and config updates','Argo CD syncs it inside Kubernetes'],[18.8,'Path 2: App and config updates','Rolled out to GKE: rapid, rc, stable'],
- [21.5,'Reviewed. Recorded. Repeatable.','Infrastructure and apps, both through Git']];
-const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3);
-const tx=(x,y,s,size,fill,o=1,w=400)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${w}" style="fill:${fill}" opacity="${o}">${s}</text>`;
+ {name:'INFRASTRUCTURE',z:380,start:4,cells:[['Terraform change','in Git'],['Atlantis posts','the plan'],['Approved','and merged'],['Atlantis applies'],['Google Cloud']]},
+ {name:'APP + CONFIG UPDATES',z:-380,start:14,cells:[['Helm or config','change in Git'],['Diff reviewed'],['Merged'],['Argo CD syncs'],['GKE','rapid · rc · stable']]}];
+const X=k=>(k-2)*620;
+const clamp=v=>Math.max(0,Math.min(1,v));
+const smooth=v=>{v=clamp(v);return v*v*v*(v*(v*6-15)+10)};
+const fade=(t,a,b,d=.6)=>smooth((t-a)/d)*(1-smooth((t-b+d)/d));
+
+// Camera keyframes: time, target x, target z, yaw, pitch, distance
+const keys=[
+ [0,-900,0,-.62,.20,3300],[4,X(0),380,-.34,.17,1350],[5.1,X(0),380,-.28,.16,1300],
+ [11.5,X(4),380,.22,.16,1300],[12.4,X(4),380,.30,.18,1420],
+ [13.5,X(2),0,0,.66,3000],
+ [14.6,X(0),-380,-.30,.22,1350],[15.1,X(0),-380,-.28,.20,1300],
+ [21.5,X(4),-380,.20,.16,1300],[22.5,X(4),-380,.28,.18,1450],
+ [26,0,0,0,.62,3500],[30,0,0,0,.58,3350]];
+function camera(t){
+ // inside a path the camera follows the packet, station by station
+ for(const l of lanes){const s=l.start+1.1,e=l.start+4*STEP+.7;
+  if(t>=s&&t<=e){const u=(t-l.start)/STEP,k=Math.min(3,Math.floor(u)),p=smooth((u-k-.35)/.65),all=(t-s)/(e-s);
+   return{x:X(k)+(X(k+1)-X(k))*p,z:l.z,yaw:-.28+.50*all,pitch:.16,d:1300}}}
+ let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;
+ const a=keys[i],b=keys[i+1],p=smooth((t-a[0])/(b[0]-a[0])),m=n=>a[n]+(b[n]-a[n])*p;
+ return{x:m(1),z:m(2),yaw:m(3),pitch:m(4),d:m(5)};
+}
+let cam;
+function project(x,y,z){
+ x-=cam.x;z-=cam.z;
+ const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const xr=x*cy-z*sy,zr=x*sy+z*cy,yr=y*cp+zr*sp,depth=cam.d+zr*cp-y*sp;
+ if(depth<120)return null;
+ const s=F/depth;return{x:W/2+xr*s,y:H*.50-yr*s,s,depth};
+}
+function line(a,b,color,width,alpha,glow=0){
+ const p=project(...a),q=project(...b);if(!p||!q||alpha<=0)return;
+ g.save();g.globalAlpha=alpha;g.strokeStyle=color;g.lineWidth=width*(p.s+q.s)/2;g.shadowColor=C.acc;g.shadowBlur=glow;
+ g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.restore();
+}
+const text=(s,x,y,size,color,alpha=1,weight=400,align='center')=>{
+ g.save();g.globalAlpha=clamp(alpha);g.fillStyle=color;g.textAlign=align;g.font=`${weight} ${size}px GM`;g.fillText(s,x,y);g.restore();};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const motes=Array.from({length:220},()=>[rnd()*5200-2600,rnd()*900-200,rnd()*3000-1500,rnd()]);
+
 function seek(t){
- let i=caps.length-1;while(t<caps[i][0])i--;
- const [at,title,sub]=caps[i],sameTitle=i&&caps[i-1][1]===title;
- let h=`<defs><pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.3" fill="${C.ink}" opacity=".13"/></pattern></defs><rect width="1080" height="1080" fill="url(#d)"/>`;
- h+=tx(540,84,title,46,C.ink,sameTitle?1:ease((t-at)/.5))+tx(540,134,sub,28,C.ink2,ease((t-at)/.4));
+ cam=camera(t);
+ g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+ // dotted floor, the site's drafting grid seen in perspective
+ for(let x=-3000;x<=3000;x+=150)for(let z=-1500;z<=1500;z+=150){
+  const p=project(x,-170,z);if(!p||p.x<-10||p.x>W+10||p.y<-10||p.y>H+10)continue;
+  g.globalAlpha=clamp(1-(p.depth-900)/3600)*.34*smooth(t/1.5);g.fillStyle=C.ink;
+  g.beginPath();g.arc(p.x,p.y,Math.min(4,2.2*p.s),0,7);g.fill();}
+ for(const [x,y,z,ph] of motes){const p=project(x+t*14,y+Math.sin(t*.6+ph*9)*20,z);if(!p)continue;
+  g.globalAlpha=.10+.18*ph;g.fillStyle=C.acc;g.beginPath();g.arc(p.x,p.y,Math.min(5,2.4*p.s),0,7);g.fill();}
+ g.globalAlpha=1;
+
+ const things=[];
  lanes.forEach((l,li)=>{
-  // the other lane steps back while one path is told
-  const focus=li?[3,12]:[12,21.5];
-  const dim=1-.72*(ease((t-focus[0])/.6)-ease((t-focus[1]+.2)/.6));
-  const intro=ease((t-.5-li*.5)/.8);
-  h+=`<g opacity="${dim}">`+tx(l.x,212,`${l.n} · ${l.name}`,26,C.acc,intro,600);
+  const other=lanes[1-li];
+  // the lane not being told sinks into the background
+  const dim=1-.9*fade(t,other.start-.4,other.start+4*STEP+1.8,1.2);
+  const intro=smooth((t-1.6-li*.4)/1.4);
+  for(let k=0;k<4;k++){
+   const when=l.start+k*STEP,p=smooth((t-when-.6)/(STEP-.6)),x0=X(k),x1=X(k+1);
+   line([x0,0,l.z],[x1,0,l.z],C.ls,3,dim*intro);
+   if(p>0){line([x0,0,l.z],[x0+(x1-x0)*p,0,l.z],C.acc,6,dim,24);
+    if(p<1)for(let j=7;j>=0;j--){const q=project(x0+(x1-x0)*Math.max(0,p-j*.028),0,l.z);if(q)
+     things.push({depth:q.depth+1,draw(){g.save();g.globalAlpha=dim*(1-j/9);g.fillStyle=j?C.acc:C.ink;g.shadowColor=C.acc;g.shadowBlur=40;
+      g.beginPath();g.arc(q.x,q.y,(17-j*1.6)*q.s,0,7);g.fill();g.restore();}})}}
+   // flow keeps moving once both paths are told
+   if(t>23.5)for(let j=0;j<2;j++){const u=((t*.55+j*.5+li*.25)%1);line([x0+(x1-x0)*u,0,l.z],[x0+(x1-x0)*Math.min(1,u+.1),0,l.z],C.ink,7,smooth(t-23.5)*.8,30)}
+  }
   l.cells.forEach((ls,k)=>{
-   const y=ys[k],when=l.start+k*STEP,on=t>=when,app=ease((t-.8-k*.2-li*.3)/.7),lit=ease((t-when)/.35);
-   if(k<4){const p=ease((t-when-STEP+.8)/.8),top=y+H,len=ys[k+1]-top;
-    h+=`<path d="M${l.x} ${top}v${len}" stroke="${C.ls}" stroke-width="2" opacity="${app}"/>`;
-    if(p>0)h+=`<path d="M${l.x} ${top}v${len*p}" stroke="${C.acc}" stroke-width="4"/>`;
-    if(p>0&&p<1)h+=`<circle cx="${l.x}" cy="${top+len*p}" r="10" fill="${C.acc}"/>`;}
-   h+=`<g opacity="${app}"><rect x="${l.x-W/2}" y="${y}" width="${W}" height="${H}" fill="${C.panel}" stroke="${C.ls}" stroke-width="1.5"/>`;
-   if(on)h+=`<rect x="${l.x-W/2}" y="${y}" width="${W}" height="${H}" fill="${C.abg}" stroke="${C.acc}" stroke-width="3" opacity="${lit}"/>`;
-   h+=ls.map((s,j)=>tx(l.x,y+(ls.length>1?42+j*34:58),s,28,C.ink)).join('')+'</g>';
+   const when=l.start+k*STEP,lit=smooth((t-when)/.4),pop=smooth((t-when)/.3)*(1-smooth((t-when-.3)/.7));
+   const app=smooth((t-1.4-k*.18-li*.4)/1);
+   const p=project(X(k),(1-app)*-120,l.z);if(!p||app<=0)return;
+   things.push({depth:p.depth,draw(){
+    const off=Math.abs(p.depth-cam.d),blur=t>25?0:Math.min(7,Math.max(0,off-420)/130);
+    g.save();g.translate(p.x,p.y);g.scale(p.s*(1+.07*pop),p.s*(1+.07*pop));g.globalAlpha=dim*app*clamp((p.depth-300)/400);
+    if(blur>.4)g.filter=`blur(${blur.toFixed(1)}px)`;
+    g.fillStyle=C.panel;g.fillRect(-210,-90,420,180);
+    g.globalAlpha*=1;g.strokeStyle=C.ls;g.lineWidth=2;g.strokeRect(-210,-90,420,180);
+    if(lit>0){const a=g.globalAlpha;g.globalAlpha=a*lit;g.fillStyle=C.abg;g.fillRect(-210,-90,420,180);
+     g.shadowColor=C.acc;g.shadowBlur=18+50*pop;g.strokeStyle=C.acc;g.lineWidth=4;g.strokeRect(-210,-90,420,180);g.shadowBlur=0;g.globalAlpha=a;}
+    // drawing-style corner ticks
+    g.strokeStyle=lit>.5?C.acc:C.ls;g.lineWidth=3;for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+     g.beginPath();g.moveTo(sx*226,sy*84);g.lineTo(sx*226,sy*106);g.lineTo(sx*204,sy*106);g.stroke();}
+    g.textAlign='center';g.fillStyle=C.ink2;g.font='400 22px GM';g.fillText(`0${k+1}`,-172,-54);
+    g.fillStyle=C.ink;g.font='500 33px GM';ls.forEach((s,j)=>g.fillText(s,0,(ls.length>1?-4+j*48:20)));
+    g.restore();}});
   });
-  h+='</g>';
+  const n=project(X(0),175,l.z);
+  if(n)things.push({depth:n.depth,draw(){text(l.name,n.x-210*n.s,n.y,30*n.s,C.acc,dim*intro*smooth((t-2)/1),600,'left')}});
  });
- const e=ease((t-23)/1);
- h+=tx(540,975,'Jairo Marcos Cano',36,C.ink,e,600)+tx(540,1018,'jmarcos-cano.github.io',26,C.ink2,e);
- document.getElementById('v').innerHTML=h;
+ things.sort((a,b)=>b.depth-a.depth).forEach(o=>o.draw());
+
+ // vignette and top/bottom shade so type always reads
+ let v=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.68);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ v=g.createLinearGradient(0,H-330,0,H);v.addColorStop(0,'rgba(12,14,17,0)');v.addColorStop(1,'rgba(12,14,17,.92)');g.fillStyle=v;g.fillRect(0,H-330,W,330);
+
+ // opening title
+ const o=fade(t,.3,4,.8);
+ if(o>0){g.fillStyle=`rgba(21,24,28,${.86*o})`;g.fillRect(0,0,W,H);
+  text('How a change reaches production',W/2,H/2-10+18*(1-smooth((t-.3)/1.2)),76,C.ink,o,500);
+  text('TWO PATHS. BOTH START IN GIT.',W/2,H/2+70,30,C.acc,fade(t,1.2,4,.7),500);}
+ // lower-third captions, one per station
+ const caps=[['A Terraform change opens a pull request','Atlantis posts the plan for review','Approved, then merged','Atlantis applies it','It lands on Google Cloud'],
+  ['A Helm or config change, in a GitOps repo','The diff is reviewed','Merged','Argo CD syncs it inside Kubernetes','Rolled out to GKE: rapid, rc, stable']];
+ lanes.forEach((l,li)=>{const a=l.start,end=a+4*STEP+1.8,head=fade(t,a-.2,end);
+  if(head<=0)return;
+  g.globalAlpha=head;g.fillStyle=C.acc;g.fillRect(120,H-180,8,96);g.globalAlpha=1;
+  text(`PATH ${li+1} / ${l.name}`,156,H-148,28,C.acc,head,600,'left');
+  caps[li].forEach((s,k)=>{const from=a+k*STEP,to=k<4?from+STEP:end,al=fade(t,from-.1,to+.1,.3);
+   if(al>0)text(s,156+24*(1-smooth((t-from)/.5)),H-92,48,C.ink,al*head,400,'left')});});
+ // end card
+ const e=smooth((t-24.6)/1);
+ if(e>0){text('Reviewed. Recorded. Repeatable.',W/2,150,70,C.ink,e,500);
+  text('Jairo Marcos Cano',W/2,H-110,44,C.ink,smooth((t-25.6)/1),600);
+  text('jmarcos-cano.github.io',W/2,H-60,28,C.acc,smooth((t-26)/1));}
+ g.fillStyle=`rgba(0,0,0,${1-smooth(t/.8)})`;g.fillRect(0,0,W,H);
 }
 seek(DURATION);
 </script>
