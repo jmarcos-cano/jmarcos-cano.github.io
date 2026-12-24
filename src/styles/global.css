@@ -317,6 +317,7 @@ html.theme-wipe::view-transition-old(root), html.theme-wipe::view-transition-new
   :root, :root[data-theme] { color-scheme: light; }
   body { background: #fff; background-image: none; color: #000; }
   .top, .cv-actions { display: none; }
+  .fviz.armed .dim .line { clip-path: none !important; } /* not yet scrolled to: print them drawn */
   .cv { max-width: none; padding: 0; }
   .cv a { color: #000; text-decoration: none; }
   .cv-contact, .cv .role > p, .cv .comp dt { color: #000; }
