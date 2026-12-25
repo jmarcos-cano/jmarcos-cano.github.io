@@ -6,19 +6,26 @@ export const profile = {
   thesis: "I'm a cloud platform engineer with 12+ years of experience across cloud providers, infrastructure, DevOps and Kubernetes.",
   thesisHighlight: 'cloud providers, infrastructure, DevOps and Kubernetes', // wrapped in a highlight in the hero headline
   short:
-    'Senior cloud platform engineer and consultant. I help teams adopt cloud native technologies, move to Kubernetes, automate delivery and keep cloud costs under control.',
+    'Senior cloud platform engineer. I build and run Kubernetes platforms on Google Cloud, automate delivery with Terraform and GitOps, and keep cloud costs under control. I have also worked with AWS and Azure.',
   intro:
     'I design and run platforms on Kubernetes, Terraform and GitOps. I currently run production infrastructure on Google Cloud at <strong>Geotab</strong>. Before that I rebuilt delivery pipelines at several companies, taught computer science, and ran bootcamps for banks and global IT firms.',
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
   tagline: 'Open to platform engineering, AI platform and DevOps roles. Remote from Guatemala, open to worldwide teams.',
+  // the strongest results, shown under the headline; each one is explained in `work` below
+  results: [
+    ['−34%', 'Google Cloud cost for my domain in 2026'],
+    ['3', 'regions running on GKE: US, EU and Asia'],
+    ['Live', 'AI voice agent platform, serving beta customers'],
+  ] as [string, string][],
   // what a recruiter asks first; shown under the hero buttons
   working: [
     ['Looking for', 'Full-time, remote'],
-    ['Based in', 'Guatemala (UTC-6)'],
+    ['Based in', 'Guatemala (GMT-6)'],
+    ['Working hours', 'US Central and Eastern'],
     ['Hire me as', 'Contractor, or employee through an employer of record'],
-    ['Languages', 'Spanish, English'],
+    ['Languages', 'Spanish (native), English (fluent)'],
   ] as [string, string][],
   title: 'Jairo Marcos Cano, Senior Cloud Platform Engineer',
   description:

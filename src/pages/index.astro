@@ -69,6 +69,9 @@ const links = [
   <main id="top">
     <section class="hero wrap">
       <h1 set:html={headline} />
+      <ul class="results" aria-label="Key results">
+        {profile.results.map(([value, label]) => (<li><b>{value}</b> <span>{label}</span></li>))}
+      </ul>
       <div class:list={['hero-row', { solo: !hasPortrait }]}>
         <div>
           <p class="lede">{profile.short}</p>
