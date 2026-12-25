@@ -9,7 +9,12 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 /* Reading progress: a hairline along the nav bar, plus the current section in the nav. Runs even with reduced motion (it is not animation, it tracks position). */
 const progress = document.querySelector<HTMLElement>('.progress');
-const navLinks = $$<HTMLAnchorElement>('.bar nav a[data-sections]');
+const navLinks = $$<HTMLAnchorElement>('.top nav a[data-sections]');
+
+/* The small-screen menu is a native popover; it only needs help closing after a tap on a section. */
+const menu = document.getElementById('menu');
+menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.hidePopover?.(); });
+
 const spy = new IntersectionObserver(
   (entries) => {
     for (const e of entries) {

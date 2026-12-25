@@ -10,6 +10,19 @@ import { profile, work, earlier, teaching, stack, wip, certifications, cv } from
 const hasPortrait = existsSync('public/portrait.jpg');
 
 const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profile.thesisHighlight}</mark>`);
+
+// one list for the bar and the small-screen menu
+const section = (id: string, text: string) => ({ text, attrs: { href: `#${id}`, 'data-sections': id } });
+const links = [
+  section('about', 'About'),
+  section('work', 'Work'),
+  section('earlier', 'Background'),
+  section('teaching', 'Teaching'),
+  section('stack', 'Stack'),
+  section('certs', 'Certs'),
+  { text: 'Career', attrs: { href: '/career', 'data-goatcounter-click': 'click-career' } },
+  { text: 'CV', attrs: { href: '/cv' } },
+];
 ---
 <Base title={profile.title} description={profile.description}>
   <header class="top">
@@ -17,20 +30,19 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <div class="bar">
         <a class="brand" href="#top">{profile.name}</a>
         <nav aria-label="Sections">
-          <a href="#about" data-sections="about">About</a>
-          <a href="#work" data-sections="work">Work</a>
-          <a href="#earlier" data-sections="earlier">Background</a>
-          <a href="#teaching" data-sections="teaching">Teaching</a>
-          <a href="#stack" data-sections="stack">Stack</a>
-          <a href="#certs" data-sections="certs">Certs</a>
-          <a href="/career" data-goatcounter-click="click-career">Career</a>
-          <a href="/cv">CV</a>
+          {links.map((l) => <a {...l.attrs}>{l.text}</a>)}
           <ThemeToggle />
           <a class="btn sm" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
+          <button class="menu-btn" type="button" popovertarget="menu" aria-label="Menu">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.3" /></svg>
+          </button>
         </nav>
         <span class="progress" aria-hidden="true"></span>
       </div>
     </div>
+    <nav id="menu" class="menu" popover aria-label="Menu">
+      {links.map((l) => <a {...l.attrs}>{l.text}</a>)}
+    </nav>
   </header>
 
   <main id="top">
