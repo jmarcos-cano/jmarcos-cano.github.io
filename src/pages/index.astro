@@ -77,6 +77,7 @@ const links = [
           <p class="lede">{profile.short}</p>
           <div class="actions">
             <a class="btn" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
+            {profile.booking && <a class="btn ghost" href={profile.booking} data-goatcounter-click="click-book-call">Book a call</a>}
             <a class="btn ghost" href={profile.linkedin} data-goatcounter-click="click-linkedin">LinkedIn</a>
             <a class="btn ghost" href={cv.pdf} data-goatcounter-click="download-cv" download>Download CV</a>
           </div>
@@ -144,6 +145,7 @@ const links = [
       <h2>{profile.tagline}</h2>
       <div class="side">
         <a class="btn" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
+        {profile.booking && <a class="btn ghost" href={profile.booking} data-goatcounter-click="click-book-call">Book a call</a>}
         <div class="mail"><span id="mail">{profile.email}</span><button class="btn ghost sm" id="copy" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M2 8l4 4 8-9" /></svg><span>Copy</span></button></div>
         <a href={profile.linkedin} data-goatcounter-click="click-linkedin">{profile.linkedinLabel}</a>
         <a href="/cv">CV (web and PDF)</a>

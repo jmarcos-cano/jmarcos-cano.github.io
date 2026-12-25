@@ -12,6 +12,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/marcos-cano-804a1787',
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
+  booking: '', // Cal.com link, such as https://cal.com/name/intro. Empty hides every "Book a call" button.
   tagline: 'Open to platform engineering, AI platform and DevOps roles. Remote from Guatemala, open to worldwide teams.',
   // the strongest results, shown under the headline; each one is explained in `work` below
   results: [
