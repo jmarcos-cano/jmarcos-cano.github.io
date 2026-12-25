@@ -27,6 +27,7 @@ export type FactViz =
 export type Fact = { value: string; label: string; viz?: FactViz };
 
 export type Case = {
+  role?: string; // job title, shown large above the first case of each job
   where?: string; // employer line, shown once at the start of a group of cases
   title: string;
   facts: Fact[];
@@ -43,7 +44,8 @@ export const work = {
     'The code and internal systems stay at the company. These write-ups cover the problem, the decisions and the outcome, with system names generalized.',
   cases: [
     {
-      where: 'Geotab, Senior Cloud Platform Engineer, 2019 - present',
+      role: 'Senior Cloud Platform Engineer',
+      where: 'Geotab, 2019 - present',
       title: 'Leaving the data center for GKE',
       facts: [
         { value: '3', label: 'regions, US / EU / Asia', viz: { kind: 'regions', groups: ['US', 'EU', 'Asia'], per: 1 } },
@@ -94,7 +96,8 @@ export const work = {
       chips: ['FinOps', 'Governance', 'GCP'],
     },
     {
-      where: 'Olinqua, Head of DevOps and Cloud Engineering (contract), Jan 2023 - Jun 2026',
+      role: 'Head of DevOps and Cloud Engineering (contract)',
+      where: 'Olinqua, Jan 2023 - Jun 2026',
       title: 'Delivery and Azure foundations for healthcare products',
       facts: [{ value: '3+', label: 'years leading DevOps and cloud engineering' }],
       problem:
