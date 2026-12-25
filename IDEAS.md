@@ -12,7 +12,7 @@ What could come next for the site. The goal is to help recruiters decide quickly
 
 - [ ] **Short quotes from colleagues.** Two or three, with name, role and permission.
 - [ ] **One in-depth article.** For example, how a cloud cost reduction was planned and rolled out. Follow the content rules in `README.md`.
-- [ ] **Front page link preview.** Redraw `public/social-preview.png` with the site's current fonts and colors.
+- [x] **Front page link preview.** Redraw `public/social-preview.png` with the site's current fonts and colors.
 
 ## Done
 
