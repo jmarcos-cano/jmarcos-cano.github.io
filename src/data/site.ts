@@ -16,9 +16,10 @@ export const profile = {
   // what a recruiter asks first; shown under the hero buttons
   working: [
     ['Looking for', 'Full-time, remote'],
-    ['Based in', 'Guatemala (UTC-6)'],
+    ['Based in', 'Guatemala (GMT-6)'],
+    ['Working hours', 'US Central and Eastern'],
     ['Hire me as', 'Contractor, or employee through an employer of record'],
-    ['Languages', 'Spanish, English'],
+    ['Languages', 'Spanish (native), English (fluent)'],
   ] as [string, string][],
   title: 'Jairo Marcos Cano, Senior Cloud Platform Engineer',
   description:
