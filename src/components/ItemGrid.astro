@@ -1,12 +1,14 @@
 ---
 import type { Item } from '../data/site';
-interface Props { id: string; heading: string; label: string; items: Item[]; variant: 'tiles' | 'list' }
-const { id, heading, label, items, variant } = Astro.props;
+interface Props { id: string; heading: string; label: string; items: Item[]; variant: 'tiles' | 'list'; more?: { href: string; text: string } }
+const { id, heading, label, items, variant, more } = Astro.props;
 ---
 {variant === 'tiles' ? (
   <section id={id} class="sec wrap">
-    <h2>{heading}</h2>
-    <p class="meta">{label}</p>
+    <div class="sec-head">
+      <div><h2>{heading}</h2><p class="meta">{label}</p></div>
+      {more && <a class="btn" href={more.href} data-goatcounter-click="click-career">{more.text}</a>}
+    </div>
     <div class="tiles">
       {items.map((i) => (
         <article class="tile">

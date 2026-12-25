@@ -23,6 +23,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
           <a href="#teaching" data-sections="teaching">Teaching</a>
           <a href="#stack" data-sections="stack">Stack</a>
           <a href="#certs" data-sections="certs">Certs</a>
+          <a href="/career" data-goatcounter-click="click-career">Career</a>
           <a href="/cv">CV</a>
           <ThemeToggle />
           <a class="btn sm" href={`mailto:${profile.email}`} data-goatcounter-click="click-email">Email me</a>
@@ -54,7 +55,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       <div class="head"><h2>About</h2></div>
       <div>
         <p class="about-text" set:html={profile.intro} />
-        <p class="sub"><a href="/career" data-goatcounter-click="click-career">See my 12 years as a git log</a></p>
+        <p class="sub"><a href="/career" data-goatcounter-click="click-career">See my 12-year career timeline</a></p>
       </div>
     </section>
 
@@ -76,7 +77,7 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
       )}
     </section>
 
-    <ItemGrid id="earlier" variant="tiles" heading={earlier.heading} label={earlier.label} items={earlier.items} />
+    <ItemGrid id="earlier" variant="tiles" heading={earlier.heading} label={earlier.label} items={earlier.items} more={{ href: '/career', text: 'See the full career timeline' }} />
     <ItemGrid id="teaching" variant="list" heading={teaching.heading} label={teaching.label} items={teaching.items} />
 
     <section id="stack" class="sec wrap">
