@@ -188,6 +188,9 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
   .tile .kicker { min-height: 0; }
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 }
+@media (max-width: 1040px) {
+  .bar nav { gap: 16px; }
+}
 @media (max-width: 900px) {
   .bar nav a:not(.btn) { display: none; }
 }
