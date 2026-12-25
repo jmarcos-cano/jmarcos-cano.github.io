@@ -11,6 +11,26 @@ const hasPortrait = existsSync('public/portrait.jpg');
 
 const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profile.thesisHighlight}</mark>`);
 
+// Structured data, so search engines know who the page is about. Only facts already shown on the site.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: 'Senior Cloud Platform Engineer',
+    description: profile.description,
+    url: Astro.site?.href,
+    address: { '@type': 'PostalAddress', addressLocality: profile.location, addressCountry: 'GT' },
+    worksFor: { '@type': 'Organization', name: 'Geotab' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Galileo' },
+    knowsLanguage: ['es', 'en'],
+    knowsAbout: ['Kubernetes', 'Google Cloud', 'Terraform', 'GitOps', 'Platform engineering', 'DevOps', 'FinOps'],
+    hasCredential: certifications.active.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, recognizedBy: { '@type': 'Organization', name: c.issuer } })),
+    sameAs: [profile.linkedin, cv.github, certifications.credly],
+  },
+};
+
 // one list for the bar and the small-screen menu
 const section = (id: string, text: string) => ({ text, attrs: { href: `#${id}`, 'data-sections': id } });
 const links = [
@@ -25,6 +45,7 @@ const links = [
 ];
 ---
 <Base title={profile.title} description={profile.description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
   <header class="top">
     <div class="wrap">
       <div class="bar">
@@ -56,6 +77,9 @@ const links = [
             <a class="btn ghost" href={profile.linkedin} data-goatcounter-click="click-linkedin">LinkedIn</a>
             <a class="btn ghost" href={cv.pdf} data-goatcounter-click="download-cv" download>Download CV</a>
           </div>
+          <dl class="working">
+            {profile.working.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
         </div>
         {hasPortrait && (
           <figure class="portrait"><img src="/portrait.jpg" alt={`Portrait of ${profile.name}`} fetchpriority="high" /></figure>

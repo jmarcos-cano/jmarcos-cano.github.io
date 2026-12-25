@@ -13,6 +13,13 @@ export const profile = {
   linkedinLabel: 'linkedin.com/in/marcos-cano-804a1787',
   email: 'jmarcos.cano@gmail.com',
   tagline: 'Open to platform engineering, AI platform and DevOps roles. Remote from Guatemala, open to worldwide teams.',
+  // what a recruiter asks first; shown under the hero buttons
+  working: [
+    ['Looking for', 'Full-time, remote'],
+    ['Based in', 'Guatemala (UTC-6)'],
+    ['Hire me as', 'Contractor, or employee through an employer of record'],
+    ['Languages', 'Spanish, English'],
+  ] as [string, string][],
   title: 'Jairo Marcos Cano, Senior Cloud Platform Engineer',
   description:
     'Portfolio of Jairo Marcos Cano, Senior Cloud Platform Engineer: GKE, Terraform, GitOps, AI platform and cloud cost work.',
