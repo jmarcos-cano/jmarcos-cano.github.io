@@ -260,7 +260,7 @@ export const cv = {
       ],
     },
     {
-      role: 'Head of DevOps and Cloud Engineering',
+      role: 'Head of DevOps and Cloud Engineering (contract)',
       employer: 'Dedalus (began at DXC Technology)',
       place: 'Remote / Italy',
       dates: '2021 - 2023',
