@@ -1,6 +1,6 @@
 # Jairo Marcos Cano
 
-> Jairo Marcos Cano is a senior cloud platform engineer and consultant. His work includes Kubernetes and GKE, Terraform, GitOps, infrastructure automation, AI platforms, and cloud cost management.
+> Jairo Marcos Cano is a senior cloud platform engineer. His work includes Kubernetes and GKE, Terraform, GitOps, infrastructure automation, AI platforms, and cloud cost management.
 
 ## Pages
 

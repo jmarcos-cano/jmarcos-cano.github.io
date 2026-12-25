@@ -4,8 +4,6 @@ What could come next for the site. The goal is to help recruiters decide quickly
 
 ## Next
 
-- [ ] **Key results at the top.** Three results visible without scrolling: 34% lower Google Cloud cost, an AI voice agent in production, services across 3 regions. All three are already in `src/data/site.ts`.
-- [ ] **Clearer opening text.** The front page says "engineer and consultant". Focus it on the engineering role. `public/llms.txt` says the same.
 - [ ] **Public example repo.** A small, generic Terraform and Argo CD project that engineers can open. Link it from the `wip` slot in `src/data/site.ts`. No company code.
 
 ## Later
@@ -16,6 +14,8 @@ What could come next for the site. The goal is to help recruiters decide quickly
 
 ## Done
 
+- [x] **Key results at the top.** Lower Google Cloud cost, three regions and the AI voice agent, right under the headline.
+- [x] **Clearer opening text.** The front page and `public/llms.txt` lead with the engineering role.
 - [x] **Working details.** Role type, location, hiring options and languages under the main buttons.
 - [x] **Structured data.** Name, job title, location, certifications and profile links on the front page, for search engines.
 
