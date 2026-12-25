@@ -47,8 +47,8 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     focal0 = Math.min(1.5 * W, 0.78 * Math.max(W, H * 1.6));
     mono = getComputedStyle(root).getPropertyValue('--font-mono') || mono;
-    const acc = color('--accent'), amber = color('--amber');
-    C = { bg: color('--bg'), ink: color('--ink'), ink2: color('--ink-2'), line: color('--line-strong'), branch: [acc, amber, color('--blue'), amber] };
+    const acc = color('--accent');
+    C = { bg: color('--bg'), ink: color('--ink'), ink2: color('--ink-2'), line: color('--line-strong'), branch: [acc, color('--pink'), color('--blue'), color('--amber')] };
     dark = (C.bg.match(/\d+/g) ?? ['255']).slice(0, 3).map(Number)[0] < 128;
   }
 
@@ -60,7 +60,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, g: CanvasRenderingC
   const spread = (b: (typeof branches)[number], u: number) => (b.side ? smooth((u - b.from) / 0.6) * (1 - smooth((u - b.to + 0.6) / 0.6)) : 0);
   const rail = (b: (typeof branches)[number], u: number): V => {
     const z = Z(u), s = spread(b, u), open = 1 + (wide ? 4.5 : 6) * smooth(cam.p * 1.6 - 0.6);
-    return [px(z) + b.side * 320 * s * open, py(z) - 85 + 45 * s, z];
+    return [px(z) + b.side * b.reach * 320 * s * open, py(z) - 85 + 45 * s, z];
   };
   function setCam(k: number, q: number) {
     const z = Z(uAt(k)), side = wide ? 1 : 0;

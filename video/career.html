@@ -9,7 +9,7 @@ body{margin:0;overflow:hidden;background:#000}canvas{display:block}
 // Frame = seek(t). No clocks or unseeded randomness. Text and pace come from ../src/data/career.ts, passed in by career.mjs.
 const W=1920,H=1080,DURATION=58.5,T0=3.5,UNIT=4,BAR=132;
 const {career,stopAt,length:LENGTH,progressAt,yearAt}=window.CAREER,N=career.pace.length,LAST=career.branches[0].to;
-const C={bg:'#0c0f12',ink:'#eef2f6',ink2:'#a0aab6',dim:'#4a525c',acc:'#19e76e',blue:'#6db8ff',amber:'#ffc861'};
+const C={bg:'#0c0f12',ink:'#eef2f6',ink2:'#a0aab6',dim:'#4a525c',acc:'#19e76e',blue:'#6db8ff',amber:'#ffc861',pink:'#ff8ac4'};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const out=document.getElementById('out').getContext('2d'),scene=mk(W,H),acc=mk(W,H),small=mk(480,270),streak=mk(60,270);
 let g=scene.getContext('2d');
@@ -21,8 +21,8 @@ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 // u = years since January 2015. 2024 and 2025 are stretched, so the camera surges through them.
 const Z=u=>1000*u+5000*smooth((u-8.7)/2.4);
 const px=z=>170*Math.sin(z/2100),py=z=>70*Math.sin(z/1500+1);
-const look=[[0,0,C.acc,5],[-300,40,C.amber,3.5],[330,70,C.blue,3.5],[-330,-20,C.amber,3.5]];
-const branches=career.branches.map((b,i)=>({...b,x:look[i][0],y:look[i][1],color:look[i][2],w:look[i][3]}));
+const look=[[0,0,C.acc,5],[-300,40,C.pink,3.5],[330,70,C.blue,3.5],[-330,-20,C.amber,3.5]];
+const branches=career.branches.map((b,i)=>({...b,x:look[i][0]*b.reach,y:look[i][1],color:look[i][2],w:look[i][3]}));
 const spread=(b,u)=>b.x===0?0:smooth((u-b.from)/.6)*(1-smooth((u-b.to+.6)/.6));
 let cam;
 const rail=(b,u)=>{const z=Z(u),s=spread(b,u);const open=1+4.5*(cam?smooth(cam.p*1.6-.6):0);return[px(z)+b.x*s*open,py(z)-85+b.y*s,z]};

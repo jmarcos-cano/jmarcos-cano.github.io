@@ -13,12 +13,12 @@ export const career = {
   years: 12,
   // One stop per year, plus a second one for 2026. The number is how long each stop lasts; stops with a card last longest.
   pace: [1, 1, 1, 1, 1, 1, 1, 0.5, 1, 0.5, 0.5, 1, 1],
-  // from/to in stops; side: which side of main the branch runs on
+  // from/to in stops; side: which side of main the branch runs on; reach: how far out it runs
   branches: [
-    { name: 'main', from: -1.2, to: 13.4, side: 0 },
-    { name: 'teaching', from: 3, to: 5.4, side: -1 },
-    { name: 'kontinu.io', from: 5, to: 9.6, side: 1 },
-    { name: 'contract roles', from: 6.9, to: 12.2, side: -1 },
+    { name: 'main', from: -1.2, to: 13.4, side: 0, reach: 1 },
+    { name: 'teaching', from: 3, to: 5.4, side: -1, reach: 1.6 },
+    { name: 'kontinu.io', from: 5, to: 9.6, side: 1, reach: 1 },
+    { name: 'contract roles', from: 6.9, to: 12.2, side: -1, reach: 1 },
   ],
   beats: [
     { u: 0, branch: 0, when: '2015 - 2017  Autobytel / Autoweb', role: 'Release Manager + QA Lead', line: ["Started the company's", 'DevOps transformation'] },
