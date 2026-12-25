@@ -283,8 +283,6 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
 @media (prefers-reduced-motion: no-preference) {
   .tile::before, .tile::after, .cert::before, .cert::after { transition: width .25s var(--ease), height .25s var(--ease), opacity .25s var(--ease); }
   #copy.done svg { transition: stroke-dashoffset .45s var(--ease) .05s; }
-  /* Home and CV crossfade (browsers without cross-document view transitions just navigate) */
-  @view-transition { navigation: auto; }
 }
 
 /* Theme switch: ThemeToggle.astro grows the new theme from the button */
@@ -295,6 +293,7 @@ html.theme-wipe::view-transition-old(root), html.theme-wipe::view-transition-new
 .cv-head { display: grid; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .cv-head h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
 .cv-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 .8125rem var(--font-mono); color: var(--ink-2); }
+.cv-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .cv section { padding-block: 24px; border-bottom: 1px solid var(--line); }
 .cv h2 { font-size: 1.25rem; margin-bottom: 12px; }
 .cv .role { break-inside: avoid; margin-top: 18px; }
@@ -328,7 +327,7 @@ html.theme-wipe::view-transition-old(root), html.theme-wipe::view-transition-new
 @media print {
   :root, :root[data-theme] { color-scheme: light; }
   body { background: #fff; background-image: none; color: #000; }
-  .top, .cv-actions { display: none; }
+  .top, .cv-actions { display: none !important; }
   /* nothing waits for a scroll on paper (motion.ts also finishes the numbers) */
   .rv.pre { opacity: 1; transform: none; transition: none; }
   .wip, .tile, .row, .cta { animation: none !important; }

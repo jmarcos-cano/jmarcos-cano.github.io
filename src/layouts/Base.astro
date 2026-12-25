@@ -12,6 +12,8 @@ const socialImage = new URL('/social-preview.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {/* Crossfade between pages. Inline because Chrome can show the new page before it has read this from the stylesheet, and then skips the fade. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfdfc" />
