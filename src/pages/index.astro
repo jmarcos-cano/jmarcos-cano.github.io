@@ -52,7 +52,10 @@ const headline = profile.thesis.replace(profile.thesisHighlight, `<mark>${profil
 
     <section id="about" class="sec wrap split">
       <div class="head"><h2>About</h2></div>
-      <p class="about-text" set:html={profile.intro} />
+      <div>
+        <p class="about-text" set:html={profile.intro} />
+        <p class="sub"><a href="/career" data-goatcounter-click="click-career">See my 12 years as a git log</a></p>
+      </div>
     </section>
 
     <section id="work" class="sec wrap">

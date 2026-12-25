@@ -1,0 +1,142 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:GM;src:url(node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2);font-weight:100 900}
+body{margin:0;overflow:hidden;background:#000}canvas{display:block}
+</style>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script>
+// "12 years. 46 seconds." A career as a git history, flown through in one take: about four seconds per card.
+// Frame = seek(t). No clocks or unseeded randomness. Text and pace come from ../src/data/career.ts, passed in by career.mjs.
+const W=1920,H=1080,DURATION=58.5,T0=3.5,UNIT=4,BAR=132;
+const {career,stopAt,length:LENGTH,progressAt,yearAt}=window.CAREER,N=career.pace.length,LAST=career.branches[0].to;
+const C={bg:'#0c0f12',ink:'#eef2f6',ink2:'#a0aab6',dim:'#4a525c',acc:'#19e76e',blue:'#6db8ff',amber:'#ffc861',pink:'#ff8ac4'};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const out=document.getElementById('out').getContext('2d'),scene=mk(W,H),acc=mk(W,H),small=mk(480,270),streak=mk(60,270);
+let g=scene.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
+const smooth=v=>{v=clamp(v);return v*v*v*(v*(v*6-15)+10)},outE=v=>1-Math.pow(1-clamp(v),4);
+const win=(t,a,b,i=.4,o=.4)=>smooth((t-a)/i)*(1-smooth((t-b+o)/o));
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// u = years since January 2015. 2024 and 2025 are stretched, so the camera surges through them.
+const Z=u=>1000*u+5000*smooth((u-8.7)/2.4);
+const px=z=>170*Math.sin(z/2100),py=z=>70*Math.sin(z/1500+1);
+const look=[[0,0,C.acc,5],[-300,40,C.pink,3.5],[330,70,C.blue,3.5],[-330,-20,C.amber,3.5]];
+const branches=career.branches.map((b,i)=>({...b,x:look[i][0]*b.reach,y:look[i][1],color:look[i][2],w:look[i][3]}));
+const spread=(b,u)=>b.x===0?0:smooth((u-b.from)/.6)*(1-smooth((u-b.to+.6)/.6));
+let cam;
+const rail=(b,u)=>{const z=Z(u),s=spread(b,u);const open=1+4.5*(cam?smooth(cam.p*1.6-.6):0);return[px(z)+b.x*s*open,py(z)-85+b.y*s,z]};
+
+const beats=career.beats.map((b,i)=>({u:b.u,b:b.branch,side:i%2?1:-1,when:b.when,old:b.old?[b.old]:[],role:b.role,line:b.line}));
+const words=[];
+const put=(s,u,a,r,size,al,from)=>words.push({s,from,z:Z(u),x:Math.cos(a)*r*1.35,y:Math.sin(a)*r*.8,size,al});
+for(const {from:a,to:b,names:l} of career.tools){const n=Math.round((b-a)*9);for(let i=0;i<n;i++)put(l[i%l.length],a+.15+(b-a)*(i+rnd()*.5)/n,rnd()*6.28,250+rnd()*230,17+rnd()*13,.7,a)}
+for(let i=0;i<150;i++)put(career.storm[i%career.storm.length],8.95+2.05*(i/150),i*2.4+rnd()*.5,150+rnd()*300,24+rnd()*20,.95,9.1);
+const dust=Array.from({length:900},()=>{const a=rnd()*6.28,r=90+rnd()*900;return[Math.cos(a)*r,Math.sin(a)*r*.7,rnd()*19500-1200,rnd()]});
+
+/* ---- camera ---- */
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(a=>a/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const kAt=t=>t<T0?(t-T0)/2:stopAt((t-T0)/UNIT);
+const uAt=t=>{const u=kAt(t);if(u<0)return u*.55;if(u>=N)return N;return u+.10*Math.sin(2*Math.PI*u)}; // slow while a card is read, fast through each year
+const END=T0+LENGTH*UNIT;
+
+function setCam(t){
+ const u=uAt(t),z=Z(u),k=kAt(t),f0=960;
+ let look=[px(z+f0)-px(z),(py(z+f0)-py(z))*.8,f0];
+ for(const b of beats){const p=win(k,b.u-.05,b.u+.98,.35,.3);look[0]+=b.side*150*p;look[1]+=12*p}
+ let pos=[px(z),py(z),z],f=norm(look),roll=-(px(z+300)-px(z-300))/600*.55;
+ const speed=(Z(uAt(t+.02))-Z(uAt(t-.02)))/.04;
+ let focal=1500-420*smooth((speed-900)/2600);
+ const q=(t-END)/4.6,p=smooth(q);
+ if(q>0){const R=(Z(LAST)+900)*smooth(q*1.12),yaw=Math.PI/2*smooth((q-.38)/.62),pitch=mix(0,1,smooth((q-.12)/.88));
+  const c=[mix(pos[0],0,p),mix(pos[1],-150,p),mix(pos[2],Z(LAST)/2-450,smooth(q*1.05))];
+  const dir=[-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)],m=smooth(q*4);
+  f=norm(f.map((v,i)=>mix(v,dir[i],m)));pos=c.map((v,i)=>v-R*dir[i]);roll*=1-m;focal=mix(focal,1500,m)}
+ const shake=.0016*smooth((speed-1400)/2500)*(1-p);f=norm([f[0]+shake*Math.sin(t*61),f[1]+shake*Math.sin(t*73+1),f[2]]);
+ let r=norm(cross([0,1,0],f)),up=cross(f,r);const c=Math.cos(roll),s=Math.sin(roll);
+ cam={pos,f,r:r.map((a,i)=>a*c+up[i]*s),up:up.map((a,i)=>a*c-r[i]*s),focal,p,speed,roll};
+}
+function proj(x,y,z){const d=[x-cam.pos[0],y-cam.pos[1],z-cam.pos[2]],q=v=>d[0]*v[0]+d[1]*v[1]+d[2]*v[2],D=q(cam.f);
+ if(D<12)return null;const s=cam.focal/D;return{x:W/2+q(cam.r)*s,y:H/2-q(cam.up)*s,s,D}}
+const fog=D=>mix(clamp(1-D/5200),1,smooth(cam.p*3));
+
+function txt(s,x,y,size,color,al=1,weight=400,align='left',spacing=0){if(al<=.004)return;g.globalAlpha=clamp(al);g.fillStyle=color;g.font=`${weight} ${size}px GM`;g.textAlign=align;g.letterSpacing=spacing+'px';g.fillText(s,x,y);g.letterSpacing='0px'}
+
+function world(t){
+ setCam(t);const k=kAt(t),on=smooth((t-2.6)/1.2);
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+ if(on<=0)return;
+ // light at the end of the tunnel
+ const far=proj(px(cam.pos[2]+3500),py(cam.pos[2]+3500),cam.pos[2]+3500);
+ if(far){const r=g.createRadialGradient(far.x,far.y,0,far.x,far.y,900);const a=(.16+.22*smooth((cam.speed-900)/2600))*on*(1-cam.p);
+  r.addColorStop(0,`rgba(25,231,110,${a})`);r.addColorStop(.35,`rgba(30,110,120,${a*.35})`);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H)}
+ g.globalCompositeOperation='lighter';
+ // dust, stretched by speed
+ const len=clamp(cam.speed*.02,3,95);
+ for(const [x,y,z,a] of dust){const p=proj(px(z)+x,py(z)+y,z);if(!p||p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)continue;const q=proj(px(z)+x,py(z)+y,z+len);if(!q)continue;
+  g.globalAlpha=(.3+.7*a)*fog(p.D)*on*(1-.6*cam.p);g.strokeStyle=a>.8?C.acc:C.ink2;g.lineWidth=clamp(1.5*p.s,.6,3.5);g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x+.6,q.y);g.stroke()}
+ // rails, drawn up to a little ahead of the camera, so history is being written as you fly
+ const head=Math.min(LAST,k<0?mix(-1.2,1.6,on):uAt(t)+1.7);
+ for(const b of branches){const end=Math.min(b.to,Math.max(head,cam.p>0?b.to:head));if(end<=b.from)continue;
+  let prev=null;for(let u=b.from;u<=end+1e-6;u+=.02){const p=proj(...rail(b,u));if(p&&prev){const a=fog(p.D)*on;if(a>0)for(const [m,al] of [[5,.10],[2.2,.22],[1,.95]]){
+   g.globalAlpha=a*al;g.strokeStyle=m===1?b.color:b.color;g.lineWidth=clamp(b.w*p.s*.55,cam.p>.4?3:1.2,16)*m;g.beginPath();g.moveTo(prev.x,prev.y);g.lineTo(p.x,p.y);g.stroke()}}prev=p}
+  // pulses running to HEAD
+  for(let i=0;i<9;i++){const u=b.from+((i/9+t*.11)%1)*(b.to-b.from);if(u>end)continue;const p=proj(...rail(b,u));if(!p)continue;g.globalAlpha=fog(p.D)*on;g.fillStyle=C.ink;g.beginPath();g.arc(p.x,p.y,clamp(6*p.s,2,20),0,7);g.fill()}}
+ // everything with depth, far to near
+ const items=[];
+ for(const w of words){const p=proj(px(w.z)+w.x,py(w.z)+w.y,w.z);if(p)items.push([p.D,()=>{const a=w.al*smooth((k-w.from+.3)/.4)*fog(p.D)*smooth((p.D-60)/160)*on*(1-smooth((cam.p-.25)*3)),sz=w.size*p.s;if(a>.01&&sz>3&&sz<420&&Math.abs(p.x-W/2)<W)txt(w.s,p.x,p.y,sz,w.al>.8?C.ink:C.ink2,a,500,'center')}])}
+ for(let y=0;y<12;y++){const z=Z(y),p=proj(px(z),py(z)+45,z);if(p)items.push([p.D,()=>{ // year gates: you fly through the numerals
+  const a=fog(p.D)*smooth((p.D-20)/140)*on*(1-smooth((cam.p-.3)*4)),near=cam.p>0?.7:smooth((k-y+.32)/.25),sz=250*p.s;if(a<=.01||sz>6000)return;
+  g.font=`700 ${sz}px GM`;g.textAlign='center';g.strokeStyle=C.acc;g.lineWidth=clamp(2.2*p.s,1,14);g.globalAlpha=a*mix(.05,.95,near);g.strokeText(2015+y,p.x,p.y+sz*.33)}])}
+ for(const b of beats){const u=b.u,z=Z(u)+960,x0=px(z)+b.side*135,y0=py(z)+22,p=proj(x0,y0,z);
+  const nodeU=u+.93,n=proj(...rail(branches[b.b],nodeU));
+  if(p)items.push([p.D,()=>{const q=k-u,vis=win(q,-.04,1.2,.16,.2)*smooth((p.D-70)/170)*(1-smooth(cam.p*5));if(vis<=.01)return;const col=branches[b.b].color,s=p.s;
+   if(n){g.globalAlpha=vis*.6;g.strokeStyle=col;g.lineWidth=1.4*s;g.beginPath();g.moveTo(n.x,n.y);g.lineTo(p.x-124*1.22*s,p.y+46*1.22*s);g.stroke();
+    const pop=outE(q/.35);for(const [r,al] of [[16*pop,1],[16+46*pop,.6*(1-pop)]]){g.globalAlpha=vis*al;g.lineWidth=3*n.s;g.beginPath();g.arc(n.x,n.y,r*n.s,0,7);g.stroke()}}
+   g.save();g.globalCompositeOperation='source-over';g.translate(p.x-(1-outE((q+.04)/.3))*60*b.side*-1,p.y);g.rotate(-cam.roll*.4);g.scale(s*1.22,s*1.22);
+   g.globalAlpha=vis*.72;g.fillStyle='#0c0f12';g.fillRect(-124,-52,252,98);g.globalAlpha=vis;g.fillStyle=col;g.fillRect(-124,-52,2.5,98);
+   txt(b.when,-112,-37,8,C.ink,vis,500);
+   let y=-22;for(const o of b.old){const cut=outE((q-.08)/.2);txt('- '+o,-112,y,8.4,C.ink2,vis*1,500);g.globalAlpha=vis;g.strokeStyle=C.ink2;g.lineWidth=.7;const w=(o.length+2)*5.04;g.beginPath();g.moveTo(-112,y-2.8);g.lineTo(-112+w*cut,y-2.8);g.stroke();y+=12}
+   const r='+ '+b.role,shown=r.slice(0,Math.ceil(r.length*clamp((q-.02)/.22)));txt(shown,-112,y,9.6,col,vis,600);
+   b.line.forEach((l,j)=>txt(l,-112,y+21+j*17,14,C.ink,vis*smooth((q-.08)/.14),650));g.restore();g.globalCompositeOperation='lighter'}])}
+ items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]());
+ g.globalCompositeOperation='source-over';
+}
+
+function overlay(t){
+ g=out;const k=kAt(t);
+ // intro: a terminal, then the promise
+ const cmd='git log --reverse --since="12 years ago"',n=Math.floor(clamp((t-.35)/1.15)*cmd.length),a1=win(t,.1,2.05,.2,.2);
+ if(a1>0){const x=W/2-(cmd.length+2)*19.2/2*1.05;txt('$ '+cmd.slice(0,n),x,H/2+10,33.6,C.ink,a1,400);if((t*2.2%1)<.6||t<1.5)txt('█',x+(n+2)*20.16,H/2+10,33.6,C.acc,a1)}
+ const a2=win(t,2.05,3.75,.12,.45);if(a2>0){const z=1+.05*(t-2.05)+1.8*Math.pow(clamp((t-3.2)/.55),3);g.save();g.translate(W/2,H/2);g.scale(z,z);txt('12 years.',-30,24,92,C.ink,a2,650,'right');txt('46 seconds.',10,24,92,C.acc,a2*smooth((t-2.45)/.12),650);g.restore()}
+ const st=win(k,9,11.05,.25,.25);if(st>0){const w=career.stormTitle.length*28+60;g.globalAlpha=st*.86;g.fillStyle=C.bg;g.fillRect(W/2-w/2,H/2-52,w,84);txt(career.stormTitle,W/2,H/2+8,46,C.ink,st,650,'center')}
+ // poster: labels on the finished graph
+ const e=smooth((t-END-3.7)/.7);
+ if(e>0){setCam(t);const lab=(b,u,s,dy)=>{const p=proj(...rail(branches[b],u));if(p)txt(s,p.x,p.y+dy,23,branches[b].color,e,600,'center')};
+  lab(1,4.2,'teaching',-22);lab(2,7.3,'kontinu.io',44);lab(3,8.6,'contract roles',-22);
+  for(let y=0;y<=11;y++){const p=proj(...rail(branches[0],y+.02));if(!p)continue;g.globalAlpha=e;g.fillStyle=C.bg;g.strokeStyle=C.acc;g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,8,0,7);g.fill();g.stroke();if(y%2===0||y===11)txt(2015+y,p.x,p.y+36,19,C.ink2,e,500,'center')}
+  const h=proj(...rail(branches[0],LAST));if(h){const pul=.5+.5*Math.sin(t*5);g.globalAlpha=e;g.fillStyle=C.acc;g.beginPath();g.arc(h.x,h.y,11,0,7);g.fill();g.globalAlpha=e*.5*(1-pul);g.beginPath();g.arc(h.x,h.y,11+26*pul,0,7);g.fill();txt('Today',h.x,h.y-30,25,C.acc,e,700,'center')}
+  txt(career.closing,W/2,235,64,C.ink,smooth((t-END-3.9)/.7),650,'center');txt(career.legend,W/2,288,26,C.ink2,smooth((t-END-4.3)/.7),500,'center');
+  txt('Jairo Marcos Cano',W/2,H-228,40,C.ink,smooth((t-END-4.5)/.7),650,'center');txt('Cloud platform engineer   jmarcos-cano.github.io',W/2,H-180,25,C.acc,smooth((t-END-4.9)/.7),500,'center')}
+ // letterbox and the running year
+ const bar=BAR*smooth((t-2)/1);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,bar);g.fillRect(0,H-bar,W,bar);
+ const hud=win(t,T0-.1,END+.5,.3,.5);if(hud>0){const u=12*progressAt(clamp(k,0,N)),x0=330,x1=W-120;txt(yearAt(clamp(k,0,N)),120,H-48,56,C.ink,hud,650);g.globalAlpha=hud*.5;g.fillStyle=C.dim;g.fillRect(x0,H-67,x1-x0,2);g.globalAlpha=hud;g.fillStyle=C.acc;g.fillRect(x0,H-68,(x1-x0)*u/12,4);for(let i=0;i<=12;i++){g.fillStyle=i<=u?C.acc:C.dim;g.fillRect(x0+(x1-x0)*i/12-1,H-76,2,20)}}
+ g.globalAlpha=1-smooth(t/.3)+smooth((t-DURATION+.6)/.6);g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1;
+}
+function seek(t){
+ setCam(t);const samples=cam.p>0&&cam.p<1||cam.speed>700?16:6; // fewer are enough while a card is held
+ // real motion blur: average several moments inside a 180 degree shutter
+ const a=acc.getContext('2d');
+ for(let i=0;i<samples;i++){g=scene.getContext('2d');world(t+i/samples/48);a.globalAlpha=1/(i+1);a.drawImage(scene,0,0)}
+ out.globalCompositeOperation='source-over';out.globalAlpha=1;out.filter='none';out.drawImage(acc,0,0);
+ // bloom and a horizontal anamorphic flare
+ const s=small.getContext('2d');s.filter='brightness(.8) contrast(1.7) blur(7px)';s.drawImage(acc,0,0,480,270);
+ const f=streak.getContext('2d');f.filter='brightness(.55) contrast(2.6)';f.drawImage(small,0,0,60,270);
+ out.globalCompositeOperation='lighter';out.globalAlpha=.55;out.drawImage(small,0,0,W,H);out.globalAlpha=.16;out.drawImage(streak,0,0,W,H);
+ // hit: a flash each time a year is crossed
+ let since=t-T0;for(const p of career.pace){if(since<p*UNIT)break;since-=p*UNIT}if(t>=T0&&t<END){out.globalAlpha=.13*Math.exp(-since*9);out.fillStyle=C.acc;out.fillRect(0,0,W,H)}
+ out.globalCompositeOperation='source-over';out.globalAlpha=1;
+ const v=out.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');out.fillStyle=v;out.fillRect(0,0,W,H);
+ overlay(t);
+}
+</script>
