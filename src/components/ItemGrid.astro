@@ -5,8 +5,10 @@ const { id, heading, label, items, variant, more } = Astro.props;
 ---
 {variant === 'tiles' ? (
   <section id={id} class="sec wrap">
-    <h2>{heading}</h2>
-    <p class="meta">{label}</p>
+    <div class="sec-head">
+      <div><h2>{heading}</h2><p class="meta">{label}</p></div>
+      {more && <a class="btn" href={more.href} data-goatcounter-click="click-career">{more.text}</a>}
+    </div>
     <div class="tiles">
       {items.map((i) => (
         <article class="tile">
@@ -18,7 +20,6 @@ const { id, heading, label, items, variant, more } = Astro.props;
         </article>
       ))}
     </div>
-    {more && <p class="sub"><a href={more.href} data-goatcounter-click="click-career">{more.text}</a></p>}
   </section>
 ) : (
   <section id={id} class="sec wrap split">
